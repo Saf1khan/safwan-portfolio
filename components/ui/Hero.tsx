@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
 
 const socials = [
@@ -66,6 +66,18 @@ const socials = [
 export const Hero = () => {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) video.pause();
+      else if (video.paused) void video.play().catch(() => {});
+    });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
 
   const toggleAudio = () => {
     if (!audioRef.current) return;
@@ -178,6 +190,7 @@ export const Hero = () => {
         <span className="item relative overflow-hidden w-full h-full block">
           <span className="item w-full h-[5rem] bg-main absolute -bottom-[8rem] right-0 z-20"></span>
           <video
+            ref={videoRef}
             loop
             autoPlay
             playsInline

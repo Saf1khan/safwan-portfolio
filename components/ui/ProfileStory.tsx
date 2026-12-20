@@ -8,10 +8,10 @@ import {
   useSpring,
   useVelocity,
   useMotionValue,
-  useAnimationFrame,
   wrap,
   type Variants,
 } from "framer-motion";
+import { useVisibleFrame } from "./useVisibleFrame";
 
 // Exact rotating Starburst SVG extracted from DevTools (Layer_2)
 const Layer2Starburst = ({ className }: { className?: string }) => (
@@ -256,8 +256,11 @@ export const ProfileStory = () => {
   const marqueeDirectionFactor = useRef<number>(1);
   const baseMarqueeVelocity = 0.9;
 
-  useAnimationFrame((_t, delta) => {
+  const marqueeRef = useRef<HTMLDivElement>(null);
+  const starRotation = useMotionValue(0);
+  useVisibleFrame(marqueeRef, (delta) => {
     const dt = delta / 1000;
+    starRotation.set((starRotation.get() + dt * 360 / 16) % 360);
     const vFactor = marqueeVelocityFactor.get();
 
     if (vFactor < -0.1) {
@@ -404,6 +407,7 @@ export const ProfileStory = () => {
           </div>
           {/* Marquee Container matching DevTools structure */}
           <motion.div
+            ref={marqueeRef}
             style={{
               opacity: marqueeOpacity,
               y: marqueeY,
@@ -436,8 +440,7 @@ export const ProfileStory = () => {
                         <span className="tracking-tight uppercase">FULL-STACK DEVELOPER</span>
                         <span className="tracking-tight uppercase">UI &amp; UX DESIGNER.</span>
                         <motion.div
-                          animate={{ rotate: 360 }}
-                          transition={{ repeat: Infinity, duration: 16, ease: "linear" }}
+                          style={{ rotate: starRotation }}
                           className="shrink-0 flex items-center justify-center"
                         >
                           <Layer2Starburst className="h-16 w-16 lg:h-20 lg:w-20 text-sec" />
@@ -457,8 +460,7 @@ export const ProfileStory = () => {
                         <span className="tracking-tight uppercase">FULL-STACK DEVELOPER</span>
                         <span className="tracking-tight uppercase">UI &amp; UX DESIGNER.</span>
                         <motion.div
-                          animate={{ rotate: 360 }}
-                          transition={{ repeat: Infinity, duration: 16, ease: "linear" }}
+                          style={{ rotate: starRotation }}
                           className="shrink-0 flex items-center justify-center"
                         >
                           <Layer2Starburst className="h-16 w-16 lg:h-20 lg:w-20 text-sec" />
