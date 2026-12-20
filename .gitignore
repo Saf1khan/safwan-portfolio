@@ -19,6 +19,7 @@
 
 # production
 /build
+/public/cabinet-grotesk.woff2
 
 # misc
 .DS_Store
