@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView, useScroll, useTransform, useSpring } from "framer-motion";
-import dynamic from "next/dynamic";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 
 // Rolling text link with per-character staggered wave animation on hover matching inspect markup
 interface RollingLinkProps {
@@ -73,20 +72,6 @@ const RollingLink: React.FC<RollingLinkProps> = ({ href, text, isExternal = fals
     </div>
   );
 };
-
-const FooterRobot = dynamic(() => import("./FooterRobot"), { ssr: false });
-
-function FooterCanvasSphere() {
-  const container = useRef<HTMLDivElement>(null);
-  // The wrapper is display:none on mobile, so only desktop visitors load Three.js.
-  const nearby = useInView(container, { once: true, margin: "800px 0px" });
-
-  return (
-    <div ref={container} aria-hidden="true" className="hidden lg:block absolute xl:-top-[15em] lg:-top-[9em] xl:scale-90 lg:scale-[0.55] translate-x-1/2 right-1/2 lg:w-[450px] lg:h-[450px] w-[300px] h-[300px] rounded-lg pointer-events-none z-40">
-      {nearby && <FooterRobot />}
-    </div>
-  );
-}
 
 export const Footer = () => {
   const footerRef = useRef<HTMLDivElement>(null);
@@ -276,11 +261,7 @@ export const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom Giant Heading Row + 3D Canvas */}
         <div className="relative z-10 flex flex-col items-center text-center justify-center w-full">
-          {/* Floating 3D robot */}
-          <FooterCanvasSphere />
-
           {/* Giant SAFWAN Name Header with Staggered Scroll-Entrance matching stagger: 0.05 & start: top 80% */}
           <div className="font-righteous lg:leading-[28rem] leading-[10rem] lg:text-[20rem] xl:text-[30rem] text-[8rem] flex flex-col text-center select-none w-full">
             <h1 className="aziz-text font-righteous lg:-mb-[8rem] xl:-mb-[5rem] flex overflow-hidden justify-center leading-none">
