@@ -588,19 +588,18 @@ export const ProfileStory = () => {
     <div
       ref={servicesSectionRef}
       className="w-full relative z-[20] font-cabinet select-none text-sec bg-main overflow-x-clip"
-      style={{ height: travel > 0 ? `calc(100vh + ${travel}px)` : "auto" }}
     >
         <div
           className={
             travel > 0
-              ? "sticky top-0 h-screen w-full flex flex-col justify-center overflow-hidden py-8 z-[50]"
+              ? "sticky top-0 min-h-screen w-full flex flex-col justify-center py-8 short-services:py-3 z-[50]"
               : "relative h-auto w-full py-16 flex flex-col z-[50]"
           }
         >
           {/* Section Headline */}
-          <div className="flex flex-col text-left items-center max-w-3xl justify-center mx-auto mb-8 lg:mb-12 px-4 shrink-0 relative z-[50]">
+          <div className="flex flex-col text-left items-center max-w-3xl justify-center mx-auto mb-8 lg:mb-12 short-services:mb-4 px-4 shrink-0 relative z-[50]">
             <div
-              className="text-sec text-3xl lg:text-4xl font-medium leading-[1.1] lg:px-4 px-1 text-center"
+              className="text-sec text-3xl lg:text-4xl short-services:text-2xl font-medium leading-[1.1] lg:px-4 px-1 text-center"
               style={{ perspective: "1000px" }}
             >
               <motion.div
@@ -634,7 +633,7 @@ export const ProfileStory = () => {
             </div>
           </div>
 
-          {/* Short screens use a grid so all four cards stay reachable. */}
+          {/* Short tablets use a grid. Desktop keeps one horizontal row. */}
           <div className="relative w-full flex items-center overflow-visible shrink-0 z-[50]">
             <motion.div
               ref={cardsTrackRef}
@@ -649,17 +648,17 @@ export const ProfileStory = () => {
                       className={`
                         relative text-sec 
                         w-full h-full min-h-[22.5rem] pin-cards:w-[440px] pin-cards:lg:w-[480px]
-                        pin-cards:h-[440px] pin-cards:lg:h-[480px]
+                        pin-cards:h-[440px] pin-cards:lg:h-[clamp(400px,calc(100vh-140px),480px)]
                         border-t border-b border-l
                         ${isLast ? "border-r" : "border-r pin-cards:border-r-0"}
                         border-gray-400 
-                        p-6 pin-cards:p-10
+                        p-6 pin-cards:p-10 short-services:py-6
                         transition-all duration-500 cursor-pointer overflow-hidden
                         bg-main
                       `}
                     >
                       <div className="relative flex flex-col justify-between z-10 h-full">
-                        <div className="flex items-start justify-between mb-4 sm:mb-6">
+                        <div className="flex items-start justify-between mb-4 sm:mb-6 short-services:mb-1">
                           <div className="flex items-center gap-3 sm:gap-4">
                             <span className="text-sec absolute -top-3 sm:-top-5 -right-3 sm:-right-5 text-base sm:text-lg md:text-2xl font-light">
                               {service.number}
@@ -667,7 +666,7 @@ export const ProfileStory = () => {
                             <div
                               className="
                                 transition-all bg-thr 
-                                h-16 w-16 sm:h-18 sm:w-18 md:h-20 md:w-20
+                                h-16 w-16 sm:h-18 sm:w-18 md:h-20 md:w-20 short-services:size-16
                                 rounded-full flex items-center justify-center duration-500
                                 text-sec/60 group-hover:text-sec group-hover:scale-105
                               "
@@ -710,6 +709,7 @@ export const ProfileStory = () => {
             </motion.div>
           </div>
         </div>
+        <div aria-hidden="true" style={{ height: travel }} />
       </div>
     </>
   );
