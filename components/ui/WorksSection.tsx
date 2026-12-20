@@ -131,7 +131,7 @@ export const WorksSection = () => {
                 <div className="text-2xl md:text-3xl lg:text-4xl font-medium text-sec mb-1 transition-colors duration-300 group-hover:text-sec/80">
                   {project.title}
                 </div>
-                <div className="text-sec/60 text-base md:text-lg font-light">
+                <div className="text-sec/75 text-base md:text-lg font-light">
                   {project.category}
                 </div>
               </div>

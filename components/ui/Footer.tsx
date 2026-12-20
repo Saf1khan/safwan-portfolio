@@ -468,60 +468,28 @@ export const Footer = () => {
 
           {/* Right Action Buttons with double-layered overflow-hidden hover transition */}
           <div className="lg:flex-row lg:w-fit w-full lg:px-0 px-[1rem] md:items-start items-center flex-col flex gap-5 pt-10">
-            {/* Button 1: WhatsApp / Phone */}
-            <div className="w-full">
-              <button className="bg-sec lg:w-fit w-full hover:text-sec border-white hover:border-0 border-[1px] text-white cursor-pointer px-6 py-3 rounded-full relative overflow-hidden group">
-                <div className="inline-block relative z-10 transition-colors duration-300 group-hover:text-sec font-medium" style={{ transform: "none" }}>
-                  <a
-                    itemProp="telephone"
-                    href="https://wa.me/919876543210"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    +91 98765 43210
-                  </a>
-                </div>
-                {/* Expanding accent yellow fill on hover */}
-                <div
-                  className="text-sec flex items-center rounded-full justify-center absolute bg-thr inset-0 transition-transform duration-300 ease-out translate-y-full scale-[0.3] group-hover:translate-y-0 group-hover:scale-100"
-                  style={{ willChange: "transform" }}
+            {[
+              { label: "+91 98765 43210", href: "https://wa.me/919876543210", itemProp: "telephone" },
+              { label: "safwankhan.dev@gmail.com", href: "mailto:safwankhan.dev@gmail.com", itemProp: "email" },
+            ].map(({ label, href, itemProp }) => (
+              <div key={href} className="w-full">
+                <a
+                  href={href}
+                  itemProp={itemProp}
+                  target={itemProp === "telephone" ? "_blank" : undefined}
+                  rel={itemProp === "telephone" ? "noopener noreferrer" : undefined}
+                  className="group relative inline-flex min-h-[44px] w-full items-center justify-center overflow-hidden rounded-full border border-white bg-sec px-6 py-3 font-medium text-white hover:border-transparent lg:w-fit"
                 >
-                  <div style={{ willChange: "transform", backfaceVisibility: "hidden" }}>
-                    <a
-                      itemProp="telephone"
-                      href="https://wa.me/919876543210"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium"
-                    >
-                      +91 98765 43210
-                    </a>
-                  </div>
-                </div>
-              </button>
-            </div>
-
-            {/* Button 2: Email */}
-            <div className="w-full">
-              <button className="bg-sec border-white lg:w-fit w-full hover:border-0 border-[1px] text-white cursor-pointer px-6 py-3 rounded-full relative overflow-hidden group">
-                <div className="inline-block relative z-10 transition-colors duration-300 group-hover:text-sec font-medium" style={{ transform: "none" }}>
-                  <a itemProp="email" href="mailto:safwankhan.dev@gmail.com">
-                    safwankhan.dev@gmail.com
-                  </a>
-                </div>
-                {/* Expanding accent yellow fill on hover */}
-                <div
-                  className="text-sec flex items-center rounded-full justify-center absolute bg-thr inset-0 transition-transform duration-300 ease-out translate-y-full scale-[0.3] group-hover:translate-y-0 group-hover:scale-100"
-                  style={{ willChange: "transform" }}
-                >
-                  <div style={{ willChange: "transform", backfaceVisibility: "hidden" }}>
-                    <a itemProp="email" href="mailto:safwankhan.dev@gmail.com" className="font-medium">
-                      safwankhan.dev@gmail.com
-                    </a>
-                  </div>
-                </div>
-              </button>
-            </div>
+                  <span className="relative z-10 transition-colors duration-300 group-hover:text-sec">
+                    {label}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 translate-y-full scale-[0.3] rounded-full bg-thr transition-transform duration-300 ease-out group-hover:translate-y-0 group-hover:scale-100"
+                  />
+                </a>
+              </div>
+            ))}
           </div>
         </div>
 
