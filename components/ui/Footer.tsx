@@ -2,6 +2,7 @@
 
 import HalftoneWordmarkFooter from "./halftone-wordmark-footer";
 import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useScrollSpring } from "./useScrollSpring";
 
@@ -15,12 +16,14 @@ interface RollingLinkProps {
 const RollingLink: React.FC<RollingLinkProps> = ({ href, text, isExternal = false }) => {
   const [hovered, setHovered] = useState(false);
   const letters = text.split("");
+  const Anchor = href.startsWith("/") ? Link : "a";
 
   return (
     <div className="overflow-hidden">
-      <a
-        target={isExternal ? "_blank" : ""}
-        rel="noopener noreferrer"
+      <Anchor
+        aria-label={text}
+        target={isExternal ? "_blank" : undefined}
+        rel={isExternal ? "noopener noreferrer" : undefined}
         href={href}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
@@ -70,7 +73,7 @@ const RollingLink: React.FC<RollingLinkProps> = ({ href, text, isExternal = fals
             </div>
           </div>
         </h1>
-      </a>
+      </Anchor>
     </div>
   );
 };
@@ -151,7 +154,7 @@ export const Footer = () => {
                 </div>
                 <div className="flex gap-1 flex-col whitespace-nowrap leading-6">
                   <RollingLink href="/" text="Home" />
-                  <RollingLink href="/works/" text="Work" />
+                  <RollingLink href="/works" text="Work" />
                   <RollingLink href="/about" text="About" />
                   <RollingLink href="mailto:safwannkhan1@gmail.com" text="Contact" />
                 </div>

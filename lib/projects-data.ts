@@ -470,25 +470,6 @@ export const projectsData: ProjectData[] = [
   },
 ];
 
-export function getProjectBySlug(slug: string): ProjectData {
-  const found = projectsData.find((p) => p.slug === slug);
-  if (found) return found;
-  return (
-    projectsData[0] || {
-      slug,
-      title: slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
-      subtitle: "Showcasing creativity",
-      description: "Through outstanding project",
-      category: "Creative Development",
-      image: "/projects/vexlogic-ai.jpg",
-      client: "VexLogic – Internal SaaS Platform",
-      overviewText:
-        "A powerful SaaS platform for lead generation, AI-powered research, and automated email campaigns.",
-      skillTags: ["React 19", "TypeScript", "Vite", "Fastify"],
-      techStack: defaultTechStack,
-      roleTitle: "Full-Stack Developer (Frontend & Backend)",
-      responsibilities: defaultResponsibilities,
-      impact: defaultImpact,
-    }
-  );
+export function getProjectBySlug(slug: string) {
+  return projectsData.find((project) => project.slug === slug);
 }

@@ -371,8 +371,10 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
             </div>
 
             {/* Live Website Button */}
+            {project.liveUrl && (
             <a
-              href={project.liveUrl || "https://github.com"}
+              href={project.liveUrl}
+              aria-label="Live Website"
               target="_blank"
               rel="noopener noreferrer"
               className="relative group flex items-center justify-start cursor-pointer select-none no-underline"
@@ -439,6 +441,7 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
                 </svg>
               </div>
             </a>
+            )}
           </div>
 
           {/* Right Column: Client & Skills Tags */}
@@ -531,24 +534,25 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
               paddingLeft: "2rem",
             }}
           >
-            <video
-              className="w-full h-full object-cover"
-              autoPlay
-              loop
-              muted
-              playsInline
-              controls
-              style={{
-                borderRadius: "1rem",
-                willChange: "border-radius, padding",
-              }}
-              poster={detailImages[0]}
-            >
-              <source
-                src={project.videoUrl || "/audio/sample.mp4"}
-                type="video/mp4"
+            {project.videoUrl ? (
+              <video
+                className="w-full h-full rounded-2xl object-cover"
+                autoPlay
+                loop
+                muted
+                playsInline
+                controls
+                poster={detailImages[0]}
+                src={project.videoUrl}
               />
-            </video>
+            ) : (
+              <img
+                className="w-full h-full rounded-2xl object-cover"
+                alt={project.title}
+                loading="lazy"
+                src={detailImages[0]}
+              />
+            )}
           </div>
         </div>
       </div>
@@ -660,33 +664,11 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
         {/* Other Projects List (Desktop Menu & Mobile Cards) */}
         <div className="max-w-8xl mx-auto pb-[6rem] sm:pb-[8rem] md:pb-[10rem] pt-8 sm:pt-10 md:pt-14 px-4 sm:px-[1rem] lg:px-[2rem]">
           {/* Desktop Flowing Menu Item List */}
-          <div className="hidden md:block">
-            <div style={{ height: "400px", position: "relative" }}>
-              <div
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  overflowY: "auto",
-                  scrollbarWidth: "none",
-                }}
-                className="[&::-webkit-scrollbar]:hidden"
-              >
-                <nav
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    height: "100%",
-                    margin: "0px",
-                    padding: "0px",
-                  }}
-                >
-                  {otherProjects.map((p) => (
-                    <OtherProjectMenuItem key={p.slug} project={p} />
-                  ))}
-                </nav>
-              </div>
-            </div>
-          </div>
+          <nav aria-label="Other projects" className="hidden md:flex md:flex-col">
+            {otherProjects.map((p) => (
+              <OtherProjectMenuItem key={p.slug} project={p} />
+            ))}
+          </nav>
 
           {/* Mobile Card Grid with Staggered Hover Letters */}
           <div className="block md:hidden">
@@ -704,6 +686,7 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
                     </div>
                     <Link
                       href={`/project/${p.slug}`}
+                      aria-label={p.title}
                       className="block relative overflow-hidden aspect-[4/3] cursor-pointer rounded-lg"
                     >
                       <img

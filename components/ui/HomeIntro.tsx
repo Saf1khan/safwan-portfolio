@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import Link from "next/link";
 import {
   motion,
   useScroll,
@@ -150,8 +151,9 @@ export const HomeIntro = () => {
         - Dual flying diagonal arrow animation in circular icon button
       */}
       <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-20">
-        <a href="#about-me">
-          <button
+          <Link
+            href="/about"
+            aria-label="About Me"
             className="relative group flex items-center justify-center cursor-pointer select-none"
             style={{ willChange: "transform", backfaceVisibility: "hidden" }}
           >
@@ -218,8 +220,7 @@ export const HomeIntro = () => {
                 />
               </svg>
             </div>
-          </button>
-        </a>
+          </Link>
       </div>
 
       {/* Sub-bar: Scroll to Explore / My Short Story */}

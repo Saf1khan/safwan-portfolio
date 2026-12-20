@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import CurveEntrance from "@/components/ui/CurveEntrance";
 import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
@@ -22,6 +23,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
+  if (!project) notFound();
   return {
     title: `${project.title} | Safwan Khan`,
     description: `${project.title} - ${project.subtitle}. ${project.description}.`,
@@ -35,6 +37,7 @@ export default async function ProjectDetailPage({
 }) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
+  if (!project) notFound();
 
   return (
     <main className="min-h-screen w-full relative bg-main flex flex-col justify-between">

@@ -286,29 +286,11 @@ function MenuItem({ project }: { project: ProjectItem }) {
 export default function WorksFlowingList() {
   return (
     <div className="pt-10 w-full pb-[10rem] lg:px-[2rem] px-[1rem]">
-      <div
-        style={{
-          width: "100%",
-          maxHeight: "100vh",
-          overflowY: "auto",
-          scrollbarWidth: "none",
-        }}
-        className="[&::-webkit-scrollbar]:hidden"
-      >
-        <nav
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            height: "100%",
-            margin: "0px",
-            padding: "0px",
-          }}
-        >
-          {projects.map((project) => (
-            <MenuItem key={project.id} project={project} />
-          ))}
-        </nav>
-      </div>
+      <nav aria-label="All projects" className="flex flex-col">
+        {projects.map((project) => (
+          <MenuItem key={project.id} project={project} />
+        ))}
+      </nav>
 
       <style jsx global>{`
         @keyframes marquee {

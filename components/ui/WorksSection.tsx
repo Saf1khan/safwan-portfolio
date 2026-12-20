@@ -35,7 +35,7 @@ const projects: Project[] = [
     category: "AI Assistant",
     image: "/projects/vexlogic-ai.jpg",
     letters: ["V", "e", "x", "L", "o", "g", "i", "c", " ", "a", "i"],
-    href: "#",
+    href: "/project/vexlogic-ai-assistant",
   },
   {
     id: "vexlogic-business",
@@ -43,7 +43,7 @@ const projects: Project[] = [
     category: "Business",
     image: "/projects/vexlogic-business.jpg",
     letters: Array.from("VexLogic Business"),
-    href: "#",
+    href: "/project/vexlogic-business-expander",
   },
   {
     id: "comra",
@@ -51,7 +51,7 @@ const projects: Project[] = [
     category: "3D Visualisation",
     image: "/projects/comra.jpg",
     letters: ["C", "o", "m", "r", "a"],
-    href: "#",
+    href: "/project/comra",
   },
   {
     id: "superhost",
@@ -59,7 +59,7 @@ const projects: Project[] = [
     category: "Property Booking",
     image: "/projects/superhost.jpg",
     letters: ["S", "u", "p", "e", "r", "h", "o", "s", "t"],
-    href: "#",
+    href: "/project/superhost",
   },
 ];
 
@@ -106,7 +106,7 @@ export const WorksSection = () => {
         {/* 2-Column Responsive Project Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
           {projects.map((project) => (
-            <div key={project.id} className="group will-change-transform">
+            <Link key={project.id} href={project.href} aria-label={project.title} className="group will-change-transform">
               {/* Project Header Info */}
               <div className="mb-4">
                 <div className="text-2xl md:text-3xl lg:text-4xl font-medium text-sec mb-1 transition-colors duration-300 group-hover:text-sec/80">
@@ -118,8 +118,7 @@ export const WorksSection = () => {
               </div>
 
               {/* Project Image Card with Hover Micro-Interactions */}
-              <Link
-                href={project.href}
+              <div
                 className="block relative overflow-hidden aspect-[4/3] cursor-pointer rounded-2xl bg-black/10 shadow-lg"
               >
                 {/* Showcase Image with scale on hover */}
@@ -149,15 +148,16 @@ export const WorksSection = () => {
                     ))}
                   </div>
                 </div>
-              </Link>
-            </div>
+              </div>
+            </Link>
           ))}
         </div>
 
         {/* Rolling "projects" CTA Button matching DevTools */}
         <div className="relative z-10 w-full mt-16 lg:mt-24 flex items-center justify-center">
-          <Link href="/works/">
-            <button
+            <Link
+              href="/works"
+              aria-label="Projects"
               className="relative group flex items-center justify-center cursor-pointer select-none"
               style={{
                 willChange: "transform",
@@ -221,8 +221,7 @@ export const WorksSection = () => {
                   />
                 </svg>
               </div>
-            </button>
-          </Link>
+            </Link>
         </div>
       </div>
     </section>

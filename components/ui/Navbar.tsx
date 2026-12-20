@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -48,6 +48,28 @@ const BurgerDrawer = ({
   links: { text: string; href: string }[];
 }) => {
   const [drawerWidth, setDrawerWidth] = useState(420);
+  const drawer = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const dismiss = (event: Event) => {
+      if (!drawer.current?.contains(event.target as Node)) setIsOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsOpen(false);
+      trigger.current?.focus({ preventScroll: true });
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+    };
+  }, [isOpen, setIsOpen]);
 
   useEffect(() => {
     const updateWidth = () => {
@@ -60,6 +82,7 @@ const BurgerDrawer = ({
 
   return (
     <motion.div
+      ref={drawer}
       className="fixed shadow-lg lg:top-9 top-4 right-3 lg:right-5 z-[70] bg-sec overflow-hidden flex items-center justify-center shadow-2xl max-w-[calc(100vw-1.5rem)]"
       initial={false}
       animate={{
@@ -78,6 +101,7 @@ const BurgerDrawer = ({
     >
       {/* 3-Bar Burger to X animated icon */}
       <button
+        ref={trigger}
         type="button"
         aria-label={isOpen ? "Close menu" : "Open menu"}
         aria-expanded={isOpen}
@@ -117,6 +141,7 @@ const BurgerDrawer = ({
                 <Link
                   key={idx}
                   href={link.href}
+                  aria-label={link.text}
                   onClick={() => setIsOpen(false)}
                   className="text-white text-3xl font-semibold hover:text-accent transition-colors flex items-center justify-between group"
                 >
@@ -152,6 +177,7 @@ export const Navbar = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 150);
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -185,6 +211,7 @@ export const Navbar = () => {
                 key={idx}
                 className="text-lg hover:opacity-70 transition-opacity duration-300"
                 href={item.href}
+                aria-label={item.text}
               >
                 <RollingText text={item.text} />
               </Link>
@@ -194,6 +221,7 @@ export const Navbar = () => {
           {/* Interactive Contact Button */}
           <a
             href="#contact"
+            aria-label="Contact"
             className="relative group hidden md:flex items-center justify-center cursor-pointer select-none"
             style={{ willChange: "transform", backfaceVisibility: "hidden" }}
           >
@@ -263,24 +291,8 @@ export const Navbar = () => {
             </div>
           </a>
 
-          {/* Desktop Fixed Floating Burger (Fades in when scrolled) */}
-          <div
-            className="hidden md:block"
-            style={{
-              opacity: isScrolled ? 1 : 0,
-              pointerEvents: isScrolled ? "auto" : "none",
-              transition: "opacity 0.3s ease",
-            }}
-          >
-            <BurgerDrawer
-              isOpen={menuOpen}
-              setIsOpen={setMenuOpen}
-              links={[...navLinks, { text: "Contact", href: "#contact" }]}
-            />
-          </div>
-
-          {/* Mobile Fixed Burger (Always available) */}
-          <div className="block md:hidden">
+          {/* One drawer across breakpoints. Keep it reachable while open. */}
+          <div className={`transition-opacity duration-300 ${isScrolled || menuOpen ? "" : "md:invisible md:opacity-0"}`}>
             <BurgerDrawer
               isOpen={menuOpen}
               setIsOpen={setMenuOpen}
