@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useSmoothScroll } from "./useSmoothScroll";
 
 interface CurveEntranceProps {
   text?: string;
@@ -13,6 +14,7 @@ export default function CurveEntrance({ text = "hello" }: CurveEntranceProps) {
     height: 0,
   });
   const [step, setStep] = useState<"enter" | "exit" | "done">("enter");
+  useSmoothScroll(step === "done");
 
   useEffect(() => {
     // Lock scrolling on page load
