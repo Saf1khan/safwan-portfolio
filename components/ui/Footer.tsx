@@ -2,7 +2,8 @@
 
 import HalftoneWordmarkFooter from "./halftone-wordmark-footer";
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useScrollSpring } from "./useScrollSpring";
 
 // Rolling text link with per-character staggered wave animation on hover matching inspect markup
 interface RollingLinkProps {
@@ -105,7 +106,7 @@ export const Footer = () => {
 
   // Curve starts at 0.5 (arched) and flattens toward 0 into a straight line
   const curveScaleY = useTransform(scrollYProgress, [0, 1], [0.5, 0]);
-  const smoothCurveScaleY = useSpring(curveScaleY, { stiffness: 120, damping: 25 });
+  const smoothCurveScaleY = useScrollSpring(curveScaleY, { stiffness: 120, damping: 25 });
 
   return (
     <footer

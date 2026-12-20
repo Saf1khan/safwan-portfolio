@@ -5,12 +5,12 @@ import {
   motion,
   useScroll,
   useVelocity,
-  useSpring,
   useMotionValue,
   useTransform,
   useAnimationFrame,
   wrap,
 } from "framer-motion";
+import { useScrollSpring } from "../ui/useScrollSpring";
 
 // Starburst Layer_2 SVG matching reference site
 const Layer2Starburst = ({ className }: { className?: string }) => (
@@ -41,13 +41,11 @@ export default function AboutMarquee() {
   const baseX = useMotionValue(-50);
   const { scrollY } = useScroll();
   const scrollVelocity = useVelocity(scrollY);
-  const smoothVelocity = useSpring(scrollVelocity, {
+  const smoothVelocity = useScrollSpring(scrollVelocity, {
     damping: 50,
     stiffness: 300,
   });
-  const velocityFactor = useTransform(smoothVelocity, [0, 1000], [0, 5], {
-    clamp: false,
-  });
+  const velocityFactor = useTransform(smoothVelocity, [-2000, 2000], [-10, 10]);
   const directionFactor = useRef<number>(1);
 
   // Base cruising velocity in % per second (gentle, readable, elegant)

@@ -5,10 +5,10 @@ import {
   motion,
   useScroll,
   useTransform,
-  useSpring,
   useInView,
   type Variants,
 } from "framer-motion";
+import { useScrollSpring } from "./useScrollSpring";
 
 interface ExperienceItem {
   id: string;
@@ -209,7 +209,7 @@ export const ExperienceSection = () => {
     offset: ["start 75%", "end 75%"],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
+  const smoothProgress = useScrollSpring(scrollYProgress, {
     stiffness: 90,
     damping: 25,
     mass: 0.2,

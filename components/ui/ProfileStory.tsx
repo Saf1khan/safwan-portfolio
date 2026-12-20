@@ -5,13 +5,13 @@ import {
   motion,
   useScroll,
   useTransform,
-  useSpring,
   useVelocity,
   useMotionValue,
   wrap,
   type Variants,
 } from "framer-motion";
 import { useVisibleFrame } from "./useVisibleFrame";
+import { useScrollSpring } from "./useScrollSpring";
 
 // Exact rotating Starburst SVG extracted from DevTools (Layer_2)
 const Layer2Starburst = ({ className }: { className?: string }) => (
@@ -203,7 +203,7 @@ export const ProfileStory = () => {
   });
 
   // Keep path progress proportional to scroll and match the card and portrait smoothing.
-  const smoothLineProgress = useSpring(lineScrollProgress, revealSpring);
+  const smoothLineProgress = useScrollSpring(lineScrollProgress, revealSpring);
 
   // Measure fixed-width wrappers. Revealing their contents keeps text and scroll targets stable.
   const { scrollYProgress: cardProgress } = useScroll({
@@ -211,7 +211,7 @@ export const ProfileStory = () => {
     offset: ["start 90%", "start 10%"],
   });
 
-  const cardReveal = useSpring(cardProgress, revealSpring);
+  const cardReveal = useScrollSpring(cardProgress, revealSpring);
   const cardClip = useTransform(cardReveal, [0, 1], [
     "inset(0% 10% round 34px)",
     "inset(0% 0% round 0px)",
@@ -223,7 +223,7 @@ export const ProfileStory = () => {
     offset: ["start end", "start 20%"],
   });
 
-  const photoReveal = useSpring(photoProgress, revealSpring);
+  const photoReveal = useScrollSpring(photoProgress, revealSpring);
   const photoClip = useTransform(photoReveal, [0, 1], [
     "inset(0% 20% round 8px)",
     "inset(0% 0% round 8px)",
@@ -238,13 +238,11 @@ export const ProfileStory = () => {
   const marqueeBaseX = useMotionValue(-50);
   const { scrollY: globalScrollY } = useScroll();
   const marqueeScrollVelocity = useVelocity(globalScrollY);
-  const smoothMarqueeVelocity = useSpring(marqueeScrollVelocity, {
+  const smoothMarqueeVelocity = useScrollSpring(marqueeScrollVelocity, {
     damping: 50,
     stiffness: 300,
   });
-  const marqueeVelocityFactor = useTransform(smoothMarqueeVelocity, [0, 1000], [0, 5], {
-    clamp: false,
-  });
+  const marqueeVelocityFactor = useTransform(smoothMarqueeVelocity, [-2000, 2000], [-10, 10]);
   const marqueeDirectionFactor = useRef<number>(1);
   const baseMarqueeVelocity = 0.9;
 

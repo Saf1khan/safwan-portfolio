@@ -5,13 +5,13 @@ import {
   motion,
   useScroll,
   useVelocity,
-  useSpring,
   useMotionValue,
   useTransform,
   wrap,
   type MotionValue,
 } from "framer-motion";
 import { useVisibleFrame } from "./useVisibleFrame";
+import { useScrollSpring } from "./useScrollSpring";
 
 const marqueeItems = [
   "Handcrafted Digital Solutions",
@@ -105,7 +105,7 @@ export const SlidingBars = () => {
   // Track page scroll velocity to dynamically accelerate marquee & starburst spin on scroll
   const { scrollY } = useScroll();
   const scrollVelocity = useVelocity(scrollY);
-  const smoothVelocity = useSpring(scrollVelocity, {
+  const smoothVelocity = useScrollSpring(scrollVelocity, {
     damping: 50,
     stiffness: 300,
   });

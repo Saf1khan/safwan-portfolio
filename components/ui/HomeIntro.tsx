@@ -5,9 +5,9 @@ import {
   motion,
   useScroll,
   useTransform,
-  useSpring,
   type Variants,
 } from "framer-motion";
+import { useScrollSpring } from "./useScrollSpring";
 
 const primaryBio =
   "I'm Safwan — a Full Stack Developer crafting fast, scalable, and immersive digital experiences that merge creativity with engineering precision.".split(
@@ -43,7 +43,7 @@ export const HomeIntro = () => {
 
   // Scale smoothly from gentle base curve (0.8) to deep convex dome (5.0) with fluid spring physics
   const rawScaleY = useTransform(scrollYProgress, [0, 1], [0.8, 5.0]);
-  const smoothScaleY = useSpring(rawScaleY, { stiffness: 120, damping: 25 });
+  const smoothScaleY = useScrollSpring(rawScaleY, { stiffness: 120, damping: 25 });
   const curveTransform = useTransform(
     smoothScaleY,
     (s) => `translate(-50%, 0%) translate3d(0px, 0px, 0px) scale(1, ${s})`
