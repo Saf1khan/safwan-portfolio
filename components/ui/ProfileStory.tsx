@@ -188,6 +188,9 @@ const wordAnimation: Variants = {
   },
 };
 
+// Slightly overdamped so a wheel step settles without bouncing at either edge.
+const revealSpring = { stiffness: 220, damping: 29, mass: 0.85, restDelta: 0.0005 };
+
 export const ProfileStory = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const cardSectionRef = useRef<HTMLDivElement>(null);
@@ -218,29 +221,34 @@ export const ProfileStory = () => {
     [12500.4, 6250.2]
   );
 
-  // 2. Story Card scroll-driven expansion (exact GSAP from azizkhaldi.com: width 80% -> 98%, borderRadius 34px -> 8px, y 120 -> 0):
+  // Measure fixed-width wrappers. Revealing their contents keeps text and scroll targets stable.
   const { scrollYProgress: cardProgress } = useScroll({
     target: cardSectionRef,
-    offset: ["start 80%", "start 10%"],
+    offset: ["start 90%", "start 10%"],
   });
 
-  // Card dimensions & position reactive to scroll (matching DevTools snapshots)
-  const cardWidth = useTransform(cardProgress, [0, 1], ["80%", "100%"]);
-  const cardRadius = useTransform(cardProgress, [0, 1], ["34px", "0px"]);
-  const cardY = useTransform(cardProgress, [0, 1], [60, 0]);
+  const cardReveal = useSpring(cardProgress, revealSpring);
+  const cardClip = useTransform(cardReveal, [0, 1], [
+    "inset(0% 10% round 34px)",
+    "inset(0% 0% round 0px)",
+  ]);
+  const cardY = useTransform(cardReveal, [0, 1], [60, 0]);
 
-  // 3. Profile Photo scroll-driven expansion (exact GSAP from azizkhaldi.com: width 60% -> 100%, scale 0.95 -> 1.0):
   const { scrollYProgress: photoProgress } = useScroll({
     target: photoContainerRef,
     offset: ["start end", "start 20%"],
   });
 
-  const photoWidth = useTransform(photoProgress, [0, 1], ["60%", "100%"]);
-  const photoScale = useTransform(photoProgress, [0, 1], [0.95, 1.0]);
+  const photoReveal = useSpring(photoProgress, revealSpring);
+  const photoClip = useTransform(photoReveal, [0, 1], [
+    "inset(0% 20% round 8px)",
+    "inset(0% 0% round 8px)",
+  ]);
+  const photoScale = useTransform(photoReveal, [0, 1], [0.95, 1]);
 
   // Marquee text rises up and fades in as card enters
-  const marqueeOpacity = useTransform(cardProgress, [0.05, 0.45], [0, 1]);
-  const marqueeY = useTransform(cardProgress, [0.05, 0.45], [120, 0]);
+  const marqueeOpacity = useTransform(cardReveal, [0.05, 0.45], [0, 1]);
+  const marqueeY = useTransform(cardReveal, [0.05, 0.45], [120, 0]);
 
   // Marquee scroll-driven velocity and momentum (matching AboutMarquee)
   const marqueeBaseX = useMotionValue(-50);
@@ -363,15 +371,12 @@ export const ProfileStory = () => {
       <div ref={cardSectionRef} className="w-full flex justify-center">
         <motion.div
           id="first-story-section"
-          className="story-section flex items-center lg:pb-20 pb-10 flex-col justify-start relative text-sec bg-main overflow-hidden shadow-2xl"
+          className="story-section w-full flex items-center lg:pb-20 pb-10 flex-col justify-start relative text-sec bg-main overflow-hidden motion-reduce:[clip-path:none]! motion-reduce:transform-none!"
           style={{
-            margin: "0px auto",
-            width: cardWidth,
-            borderRadius: cardRadius,
+            clipPath: cardClip,
             y: cardY,
             backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E")`,
             backgroundBlendMode: "overlay",
-            willChange: "transform, width, border-radius",
           }}
         >
           {/* 
@@ -412,7 +417,7 @@ export const ProfileStory = () => {
               opacity: marqueeOpacity,
               y: marqueeY,
             }}
-            className="lg:my-28 my-6 w-full"
+            className="lg:my-28 my-6 w-full motion-reduce:opacity-100! motion-reduce:transform-none!"
           >
             <div className="item font-semibold relative w-full overflow-hidden md:text-[8rem] text-[3rem] h-full lg:py-28 py-20">
               <div
@@ -497,29 +502,29 @@ export const ProfileStory = () => {
           </motion.div>
 
           {/* Profile Photo with Scroll Expansion */}
-          <motion.div
+          <div
             ref={photoContainerRef}
-            className="profile-photo text-sec px-[1rem] md:px-[6.3rem] z-[20] flex flex-col items-center justify-center rounded-lg overflow-hidden mx-auto"
-            style={{
-              width: photoWidth,
-              scale: photoScale,
-              transformOrigin: "center center",
-              willChange: "transform, width, scale",
-            }}
+            className="profile-photo w-full px-[1rem] md:px-[6.3rem] z-[20]"
           >
-            <div className="inset-0 z-10 w-full">
+            <motion.div
+              className="w-full rounded-lg overflow-hidden motion-reduce:[clip-path:none]! motion-reduce:transform-none!"
+              style={{
+                clipPath: photoClip,
+                scale: photoScale,
+              }}
+            >
               <img
                 alt="Safwan Khan"
                 loading="lazy"
                 width={1024}
                 height={1024}
-                className="object-cover grayscale hover:grayscale-0 transition-all duration-700 h-[50vh] lg:h-[100vh] lg:w-full w-[100vw] mx-auto rounded-lg"
+                className="object-cover grayscale hover:grayscale-0 transition-[filter] duration-700 h-[50vh] lg:h-[100vh] w-full"
                 src="/image_6103ab-1024.webp"
                 srcSet="/image_6103ab-617.webp 617w, /image_6103ab-1024.webp 1024w"
                 sizes="auto, 100vw"
               />
-            </div>
-          </motion.div>
+            </motion.div>
+          </div>
 
           {/* More About Me Narrative & Stats */}
           <div className="relative more-about-me z-[380] w-full text-sec py-10 mt-5 px-[1rem] md:px-[6.3rem] cursor-default font-cabinet">
