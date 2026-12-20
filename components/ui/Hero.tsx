@@ -98,7 +98,7 @@ export const Hero = () => {
 
   return (
     <div
-      className="hero relative h-[calc(100svh-4.15rem)] md:h-[calc(100svh-7rem)] min-h-[26rem] short-hero:min-h-[18rem] lg:h-screen flex items-center justify-center overflow-hidden z-20 bg-main font-cabinetGrotesk"
+      className="hero relative h-[calc(100svh-4.15rem)] md:h-[calc(100svh-7rem)] min-h-[26rem] short-hero:min-h-[18rem] lg:mb-20 flex items-center justify-center overflow-hidden z-20 bg-main font-cabinetGrotesk"
       itemScope
       itemType="http://schema.org/Person"
     >
@@ -106,7 +106,7 @@ export const Hero = () => {
       <audio ref={audioRef} src="/audio/bg-music.mp3" loop />
 
       {/* Left Social Links & Vertical Line */}
-      <div className="z-50 flex-col flex lg:h-[80vh] max-lg:bottom-16 px-4 lg:px-9 lg:-mt-3 xl:mt-10 lg:py-10 items-center left-0 lg:top-0 absolute justify-end lg:justify-between">
+      <div className="z-50 flex-col flex lg:h-[80vh] lg:max-h-full xl:max-h-[calc(100%-2.5rem)] max-lg:bottom-16 px-4 lg:px-9 lg:-mt-3 xl:mt-10 lg:py-10 items-center left-0 lg:top-0 absolute justify-end lg:justify-between">
         <div className="item lg:block hidden lg:mb-14 h-[40vh] w-[1px] bg-gray-700 relative">
           <div className="absolute bottom-0 right-[50%] transform translate-x-[50%] h-[.3rem] bg-black rounded-[50%] w-[.3rem]"></div>
           <div className="absolute top-0 right-[50%] transform translate-x-[50%] h-[.3rem] bg-black rounded-[50%] w-[.3rem]"></div>
@@ -129,7 +129,7 @@ export const Hero = () => {
       </div>
 
       {/* Center Text Container Matching Exact DevTools Positioning */}
-      <div className="flex max-lg:absolute max-lg:top-[6%] max-lg:w-full short-hero:left-0 short-hero:w-3/5 lg:-mt-[13rem] flex-col lg:flex-row justify-center items-center">
+      <div className="flex max-lg:absolute max-lg:top-[6%] max-lg:w-full short-hero:left-0 short-hero:w-3/5 lg:-mt-24 flex-col lg:flex-row justify-center items-center">
         <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -181,13 +181,13 @@ export const Hero = () => {
 
       {/* Scroll Down Indicator */}
       <p
-        className="item hidden lg:block font-cabinetGrotesk tracking-[1em] text-2xl cursor-default right-[50%] transform translate-x-[50%] absolute z-[100] bottom-[16%] text-black/80 select-none"
+        className="item hidden lg:block font-cabinetGrotesk tracking-[1em] text-2xl cursor-default right-[50%] transform translate-x-[50%] absolute z-[100] bottom-10 text-black/80 select-none"
       >
         scroll down
       </p>
 
-      {/* Liquid 3D Video Background Layer with Reference Site Exact Positioning */}
-      <span className="absolute w-full max-lg:top-[calc(50%+1.25rem)] max-lg:-translate-y-1/2 max-lg:h-[min(84svh,calc(150%-25rem))] short-hero:w-2/5 short-hero:right-0 short-hero:top-[30%] short-hero:h-full 2xl:-top-[5.5rem] xl:-top-[5rem] lg:-top-[6rem] lg:-right-3 -z-10 pointer-events-none">
+      {/* Size the padded video frame from the available Hero height on desktop. */}
+      <span className="absolute w-full max-lg:top-[calc(50%+1.25rem)] -translate-y-1/2 max-lg:h-[min(84svh,calc(150%-25rem))] short-hero:w-2/5 short-hero:right-0 short-hero:top-[30%] short-hero:h-full lg:h-[132%] lg:w-auto lg:aspect-video lg:top-[calc(50%-2rem)] lg:left-1/2 lg:-translate-x-1/2 -z-10 pointer-events-none">
         <span className="item relative overflow-hidden w-full h-full block">
           <span className="item w-full h-[5rem] bg-main absolute -bottom-[8rem] right-0 z-20"></span>
           <video
@@ -199,7 +199,7 @@ export const Hero = () => {
             poster="/videos/glassy-poster.webp"
             preload="metadata"
             muted
-            className="obj3d w-full h-full lg:h-screen object-cover"
+            className="obj3d w-full h-full object-cover"
             style={{
               transformOrigin: "center center",
               backfaceVisibility: "hidden",
