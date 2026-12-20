@@ -124,7 +124,7 @@ export const Footer = () => {
         }}
       >
         <div
-          className="cercel absolute right-[-10%] rounded-[50%] h-[750%] w-[120%] bg-main shadow-[0px_60px_50px_rgba(0,0,0,0.75)]"
+          className="cercel absolute right-[-10%] rounded-[50%] h-[750%] w-[120%] bg-main"
         />
       </motion.div>
 
