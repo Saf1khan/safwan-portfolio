@@ -507,12 +507,14 @@ export const ProfileStory = () => {
           >
             <div className="inset-0 z-10 w-full">
               <img
-                alt="Profile"
+                alt="Safwan Khan"
                 loading="lazy"
-                width={1200}
-                height={800}
+                width={1024}
+                height={1024}
                 className="object-cover grayscale hover:grayscale-0 transition-all duration-700 h-[50vh] lg:h-[100vh] lg:w-full w-[100vw] mx-auto rounded-lg"
-                src="/image_6103ab.png"
+                src="/image_6103ab-1024.webp"
+                srcSet="/image_6103ab-617.webp 617w, /image_6103ab-1024.webp 1024w"
+                sizes="auto, 100vw"
               />
             </div>
           </motion.div>

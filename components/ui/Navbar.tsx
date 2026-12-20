@@ -165,8 +165,10 @@ export const Navbar = () => {
         <Link href="/">
           <img
             className="item h-[1.65rem] lg:h-[1.85rem] w-auto z-50 cursor-pointer object-contain transition-transform duration-200 hover:scale-105"
-            src="/logo.png"
-            alt="Logo"
+            src="/logo-160.webp"
+            width={160}
+            height={117}
+            alt="Safwan Khan – Home"
           />
         </Link>
 
