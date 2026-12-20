@@ -127,10 +127,10 @@ const BurgerDrawer = ({
             <div className="border-t border-gray-700 pt-4 flex flex-col gap-2 text-xs text-gray-400">
               <p>Say hello</p>
               <a
-                href="mailto:contact@safwankhan.com"
+                href="mailto:safwannkhan1@gmail.com"
                 className="text-white hover:text-accent transition-colors text-sm"
               >
-                contact@safwankhan.com
+                safwannkhan1@gmail.com
               </a>
             </div>
           </motion.div>

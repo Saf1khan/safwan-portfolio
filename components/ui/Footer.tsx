@@ -76,23 +76,25 @@ const RollingLink: React.FC<RollingLinkProps> = ({ href, text, isExternal = fals
 
 export const Footer = () => {
   const footerRef = useRef<HTMLDivElement>(null);
-  const [localTime, setLocalTime] = useState<string>("1:56 PM UTC+5:30");
+  const [localTime, setLocalTime] = useState("--:-- UTC+5:30");
 
   // Real-time dynamic clock
   useEffect(() => {
+    const clock = new Intl.DateTimeFormat("en-US", {
+      timeZone: "Asia/Kolkata",
+      hour: "numeric",
+      minute: "2-digit",
+      hour12: true,
+    });
+    let timer: number;
     const updateTime = () => {
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString("en-US", {
-        hour: "numeric",
-        minute: "2-digit",
-        hour12: true,
-      });
-      setLocalTime(`${timeStr} UTC+5:30`);
+      const now = Date.now();
+      setLocalTime(`${clock.format(now)} UTC+5:30`);
+      timer = window.setTimeout(updateTime, 60_000 - (now % 60_000));
     };
 
     updateTime();
-    const interval = setInterval(updateTime, 10000);
-    return () => clearInterval(interval);
+    return () => window.clearTimeout(timer);
   }, []);
 
   // Top curve scroll-driven flattening physics (from scaleY: 0.5 to scaleY: 0 as footer enters view)
@@ -149,7 +151,7 @@ export const Footer = () => {
                   <RollingLink href="/" text="Home" />
                   <RollingLink href="/works/" text="Work" />
                   <RollingLink href="/about-me/" text="About" />
-                  <RollingLink href="mailto:safwankhan.dev@gmail.com" text="Contact" />
+                  <RollingLink href="mailto:safwannkhan1@gmail.com" text="Contact" />
                 </div>
               </div>
 
@@ -165,18 +167,12 @@ export const Footer = () => {
                 </div>
                 <div className="flex gap-1 flex-col whitespace-nowrap leading-6">
                   <RollingLink
-                    href="mailto:safwankhan.dev@gmail.com"
+                    href="mailto:safwannkhan1@gmail.com"
                     text="Email"
-                    isExternal
                   />
                   <RollingLink
                     href="https://www.linkedin.com/in/safwankhan"
                     text="LinkedIn"
-                    isExternal
-                  />
-                  <RollingLink
-                    href="https://wa.me/919876543210"
-                    text="WhatsApp"
                     isExternal
                   />
                   <RollingLink
@@ -236,15 +232,13 @@ export const Footer = () => {
           {/* Right Action Buttons with double-layered overflow-hidden hover transition */}
           <div className="lg:flex-row lg:w-fit w-full lg:px-0 px-[1rem] md:items-start items-center flex-col flex gap-5 pt-10">
             {[
-              { label: "+91 98765 43210", href: "https://wa.me/919876543210", itemProp: "telephone" },
-              { label: "safwankhan.dev@gmail.com", href: "mailto:safwankhan.dev@gmail.com", itemProp: "email" },
+              { label: "+91 78297 75684", href: "tel:+917829775684", itemProp: "telephone" },
+              { label: "safwannkhan1@gmail.com", href: "mailto:safwannkhan1@gmail.com", itemProp: "email" },
             ].map(({ label, href, itemProp }) => (
               <div key={href} className="w-full">
                 <a
                   href={href}
                   itemProp={itemProp}
-                  target={itemProp === "telephone" ? "_blank" : undefined}
-                  rel={itemProp === "telephone" ? "noopener noreferrer" : undefined}
                   className="group relative inline-flex min-h-[44px] w-full items-center justify-center overflow-hidden rounded-full border border-white bg-sec px-6 py-3 font-medium text-white hover:border-transparent lg:w-fit"
                 >
                   <span className="relative z-10 transition-colors duration-300 group-hover:text-sec">
