@@ -196,17 +196,24 @@ export const ProfileStory = () => {
   const cardSectionRef = useRef<HTMLDivElement>(null);
   const photoContainerRef = useRef<HTMLDivElement>(null);
 
-  // Draw a single open curve and finish before the services section reaches the top.
+  // Spread the drawing over the whole story, including the approach to services.
   const { scrollYProgress: lineScrollProgress } = useScroll({
     target: cardSectionRef,
-    offset: ["start 60%", "end 45%"],
+    offset: ["start 75%", "end 15%"],
   });
 
-  // Responsive spring to ensure smooth scroll-wheel tracking without lag or inertia overshoot
-  const smoothLineProgress = useSpring(lineScrollProgress, {
-    stiffness: 120,
-    damping: 30,
-    mass: 0.2,
+  // The path travels farther vertically through the portrait than around the
+  // lower loop. Blend each bend's height with its arc length so the tip stays
+  // near the scroll position without rushing through nearly horizontal bends.
+  const lineProgress = useTransform(
+    lineScrollProgress,
+    [0, 0.119, 0.191, 0.261, 0.360, 0.535, 0.663, 0.761, 0.837, 1],
+    [0, 0.119, 0.187, 0.234, 0.315, 0.465, 0.609, 0.688, 0.827, 1]
+  );
+  const smoothLineProgress = useSpring(lineProgress, {
+    stiffness: 440,
+    damping: 31,
+    mass: 0.54,
     restDelta: 0.0005,
   });
 
