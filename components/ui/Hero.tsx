@@ -79,7 +79,7 @@ export const Hero = () => {
 
   return (
     <div
-      className="hero relative h-screen flex items-center justify-center overflow-hidden z-20 bg-main font-cabinetGrotesk"
+      className="hero relative h-[calc(100svh-4.15rem)] md:h-[calc(100svh-7rem)] min-h-[26rem] short-hero:min-h-[18rem] lg:h-screen flex items-center justify-center overflow-hidden z-20 bg-main font-cabinetGrotesk"
       itemScope
       itemType="http://schema.org/Person"
     >
@@ -87,15 +87,16 @@ export const Hero = () => {
       <audio ref={audioRef} src="/audio/bg-music.mp3" loop />
 
       {/* Left Social Links & Vertical Line */}
-      <div className="z-50 flex-col flex lg:h-[80vh] h-[85vh] px-5 lg:px-9 pt-[5rem] lg:-mt-3 xl:mt-10 py-5 lg:py-10 items-center left-0 top-0 absolute justify-end lg:justify-between">
+      <div className="z-50 flex-col flex lg:h-[80vh] max-lg:bottom-16 px-4 lg:px-9 lg:-mt-3 xl:mt-10 lg:py-10 items-center left-0 lg:top-0 absolute justify-end lg:justify-between">
         <div className="item lg:block hidden lg:mb-14 h-[40vh] w-[1px] bg-gray-700 relative">
           <div className="absolute bottom-0 right-[50%] transform translate-x-[50%] h-[.3rem] bg-black rounded-[50%] w-[.3rem]"></div>
           <div className="absolute top-0 right-[50%] transform translate-x-[50%] h-[.3rem] bg-black rounded-[50%] w-[.3rem]"></div>
         </div>
-        <div className="flex item z-50 w-full flex-col gap-6 lg:gap-5 xl:gap-8">
+        <div className="flex item z-50 w-full gap-2 lg:flex-col lg:gap-5 xl:gap-8">
           {socials.map((social) => (
             <a
               key={social.name}
+              className="max-lg:grid max-lg:size-11 max-lg:place-items-center"
               href={social.href}
               target="_blank"
               rel="noopener noreferrer"
@@ -109,12 +110,12 @@ export const Hero = () => {
       </div>
 
       {/* Center Text Container Matching Exact DevTools Positioning */}
-      <div className="flex lg:pl-0 pl-0 lg:-mt-[13rem] -mt-[40rem] flex-col lg:flex-row justify-center items-center">
+      <div className="flex max-lg:absolute max-lg:top-[6%] max-lg:w-full short-hero:left-0 short-hero:w-3/5 lg:-mt-[13rem] flex-col lg:flex-row justify-center items-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="flex flex-col item lg:px-0 px-[1rem] text-black z-50 justify-center"
+          className="flex flex-col item lg:px-0 px-[1rem] text-black z-50 justify-center short-hero:[&_.word]:leading-tight short-hero:[&_[itemprop=jobTitle]]:text-[5vw]"
         >
           <div
             style={{ clipPath: "polygon(0px 0%, 100% 0%, 100% 100%, 0px 100%)" }}
@@ -132,7 +133,7 @@ export const Hero = () => {
             className="words overflow-hidden lg:leading-[4rem] xl:leading-[5.6rem] md:leading-[3.2rem] leading-[2.5rem]"
           >
             <h1
-              className="font-cabinetGrotesk text-[2.3rem] xs:text-[2.2rem] sm:text-[2.8rem] md:text-[3.5rem] lg:text-[4rem] xl:text-[5.4rem] 2xl:text-[6rem] pb-1 text-center word"
+              className="font-cabinetGrotesk text-[clamp(1.65rem,9vw,3.5rem)] lg:text-[4rem] xl:text-[5.4rem] 2xl:text-[6rem] pb-1 text-center word"
               itemProp="jobTitle"
             >
               Full-stack Developer
@@ -143,7 +144,7 @@ export const Hero = () => {
             className="words overflow-hidden lg:leading-[4rem] xl:leading-[5.6rem] md:leading-[3.2rem] leading-[2.5rem]"
           >
             <h1
-              className="font-cabinetGrotesk text-[2.3rem] xs:text-[2.2rem] sm:text-[2.8rem] md:text-[3.5rem] lg:text-[4rem] xl:text-[5.4rem] 2xl:text-[6rem] pb-1 text-center word"
+              className="font-cabinetGrotesk text-[clamp(1.65rem,9vw,3.5rem)] lg:text-[4rem] xl:text-[5.4rem] 2xl:text-[6rem] pb-1 text-center word"
               itemProp="jobTitle"
             >
               UI &amp; UX Designer.
@@ -161,13 +162,13 @@ export const Hero = () => {
 
       {/* Scroll Down Indicator */}
       <h1
-        className="item font-cabinetGrotesk tracking-[1em] lg:text-2xl text-xl cursor-default right-[50%] transform translate-x-[50%] absolute z-[100] bottom-[16%] text-black/80 select-none"
+        className="item hidden lg:block font-cabinetGrotesk tracking-[1em] text-2xl cursor-default right-[50%] transform translate-x-[50%] absolute z-[100] bottom-[16%] text-black/80 select-none"
       >
         scroll down
       </h1>
 
       {/* Liquid 3D Video Background Layer with Reference Site Exact Positioning */}
-      <span className="absolute 2xl:-top-[5.5rem] xl:-top-[5rem] lg:-top-[6rem] top-[16rem] lg:-right-3 -z-10 pointer-events-none">
+      <span className="absolute w-full max-lg:top-[calc(50%+1.25rem)] max-lg:-translate-y-1/2 max-lg:h-[min(84svh,calc(150%-25rem))] short-hero:w-2/5 short-hero:right-0 short-hero:top-[30%] short-hero:h-full 2xl:-top-[5.5rem] xl:-top-[5rem] lg:-top-[6rem] lg:-right-3 -z-10 pointer-events-none">
         <span className="item relative overflow-hidden w-full h-full block">
           <span className="item w-full h-[5rem] bg-main absolute -bottom-[8rem] right-0 z-20"></span>
           <video
@@ -178,11 +179,9 @@ export const Hero = () => {
             poster="/videos/glassy-poster.webp"
             preload="metadata"
             muted
-            className="obj3d w-full h-full object-cover"
+            className="obj3d w-full h-full lg:h-screen object-cover"
             style={{
               transformOrigin: "center center",
-              height: "100vh",
-              width: "100vw",
               backfaceVisibility: "hidden",
               perspective: 1000,
               willChange: "transform, opacity",
@@ -200,7 +199,7 @@ export const Hero = () => {
       {/* Audio UI Toggle */}
       <button
         onClick={toggleAudio}
-        className="absolute bottom-8 right-8 z-50 mix-blend-difference text-white font-mono text-xs md:text-sm tracking-wider uppercase px-4 py-2 rounded-full border border-white/40 hover:border-white hover:scale-105 transition-all duration-300 backdrop-blur-sm cursor-pointer"
+        className="absolute bottom-16 right-4 min-h-11 lg:bottom-8 lg:right-8 z-50 mix-blend-difference text-white font-mono text-xs md:text-sm tracking-wider uppercase px-4 py-2 rounded-full border border-white/40 hover:border-white hover:scale-105 transition-all duration-300 backdrop-blur-sm cursor-pointer"
         aria-pressed={isPlaying}
       >
         Sound [{isPlaying ? "ON" : "OFF"}]

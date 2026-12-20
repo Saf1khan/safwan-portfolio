@@ -2,6 +2,10 @@
 @import "lenis/dist/lenis.css";
 @config "../tailwind.config.ts";
 
+/* Pin services only when both the heading and a full card fit on screen. */
+@custom-variant pin-cards (@media (min-width: 48rem) and (min-height: 45rem));
+@custom-variant short-hero (@media (min-width: 32rem) and (max-width: 63.999rem) and (max-height: 36rem));
+
 @layer base {
   body {
     @apply bg-main text-sec font-cabinet antialiased selection:bg-accent selection:text-sec;

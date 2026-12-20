@@ -587,7 +587,7 @@ export const ProfileStory = () => {
     */}
     <div
       ref={servicesSectionRef}
-      className="w-full relative z-[20] font-cabinet select-none text-sec bg-main"
+      className="w-full relative z-[20] font-cabinet select-none text-sec bg-main overflow-x-clip"
       style={{ height: travel > 0 ? `calc(100vh + ${travel}px)` : "auto" }}
     >
         <div
@@ -634,17 +634,12 @@ export const ProfileStory = () => {
             </div>
           </div>
 
-          {/* 
-            Cards Slider Track: FULL SCREEN WIDTH
-            No inner max-w-[1400px] or px-24 boundary clipping Card 01 on the left!
-            Cards start with natural gutter (pl-4 sm:pl-8 lg:pl-16) matching Image 1
-            and slide smoothly across the full viewport width!
-          */}
+          {/* Short screens use a grid so all four cards stay reachable. */}
           <div className="relative w-full flex items-center overflow-visible shrink-0 z-[50]">
             <motion.div
               ref={cardsTrackRef}
               style={{ x: cardsX }}
-              className="mx-auto flex w-full shrink-0 flex-col gap-6 px-4 md:w-max md:flex-row md:gap-0 md:px-8 lg:px-16"
+              className="mx-auto flex w-full shrink-0 flex-col gap-6 px-4 sm:grid sm:grid-cols-2 pin-cards:flex pin-cards:w-max pin-cards:flex-row pin-cards:gap-0 md:px-8 lg:px-16"
             >
               {servicesData.map((service, index) => {
                 const isLast = index === servicesData.length - 1;
@@ -653,14 +648,13 @@ export const ProfileStory = () => {
                     <div
                       className={`
                         relative text-sec 
-                        w-[320px] sm:w-[380px] md:w-[440px] lg:w-[480px]
-                        h-[360px] sm:h-[400px] md:h-[440px] lg:h-[480px]
+                        w-full h-full min-h-[22.5rem] pin-cards:w-[440px] pin-cards:lg:w-[480px]
+                        pin-cards:h-[440px] pin-cards:lg:h-[480px]
                         border-t border-b border-l
-                        ${isLast ? "border-r" : "border-r md:border-r-0"}
+                        ${isLast ? "border-r" : "border-r pin-cards:border-r-0"}
                         border-gray-400 
-                        p-6 sm:p-8 md:p-10
+                        p-6 pin-cards:p-10
                         transition-all duration-500 cursor-pointer overflow-hidden
-                        mb-4 lg:mb-0
                         bg-main
                       `}
                     >
@@ -684,8 +678,8 @@ export const ProfileStory = () => {
                         </div>
                         <h3
                           className="
-                            text-xl sm:text-2xl md:text-3xl lg:text-4xl 
-                            font-bold my-3 w-full lg:w-[70%] leading-tight
+                            text-xl sm:text-2xl pin-cards:text-3xl pin-cards:lg:text-4xl
+                            font-bold my-3 w-full pin-cards:lg:w-[70%] leading-tight
                             transition-colors duration-500
                             text-sec/90 group-hover:text-sec
                           "
@@ -694,7 +688,7 @@ export const ProfileStory = () => {
                         </h3>
                         <div className="flex flex-wrap gap-2 mb-4 sm:mb-6"></div>
                         <div className="pt-4 sm:pt-6 border-t border-sec/10">
-                          <p className="text-sec/70 text-base sm:text-lg leading-relaxed line-clamp-4 sm:line-clamp-none">
+                          <p className="text-sec/70 text-base pin-cards:text-lg leading-relaxed">
                             {service.description}
                           </p>
                         </div>

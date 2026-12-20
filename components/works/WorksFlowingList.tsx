@@ -142,10 +142,11 @@ function MenuItem({ project }: { project: ProjectItem }) {
           cursor: "pointer",
           textTransform: "uppercase",
           textDecoration: "none",
-          whiteSpace: "nowrap",
+          textWrap: "balance",
+          lineHeight: 1.2,
           fontWeight: 600,
           color: "rgb(0, 0, 0)",
-          fontSize: "24px",
+          fontSize: "clamp(1.125rem, 6vw, 1.5rem)",
           zIndex: 2,
           transition: "color 0.3s",
         }}

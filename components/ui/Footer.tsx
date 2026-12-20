@@ -110,6 +110,7 @@ export const Footer = () => {
 
   return (
     <footer
+      id="contact"
       ref={footerRef}
       className="footerSection font-cabinetGrotesk relative overflow-hidden z-[30] bg-sec text-white"
       itemScope
@@ -151,7 +152,7 @@ export const Footer = () => {
                 <div className="flex gap-1 flex-col whitespace-nowrap leading-6">
                   <RollingLink href="/" text="Home" />
                   <RollingLink href="/works/" text="Work" />
-                  <RollingLink href="/about-me/" text="About" />
+                  <RollingLink href="/about" text="About" />
                   <RollingLink href="mailto:safwannkhan1@gmail.com" text="Contact" />
                 </div>
               </div>
@@ -231,7 +232,7 @@ export const Footer = () => {
           </div>
 
           {/* Right Action Buttons with double-layered overflow-hidden hover transition */}
-          <div className="lg:flex-row lg:w-fit w-full lg:px-0 px-[1rem] md:items-start items-center flex-col flex gap-5 pt-10">
+          <div className="xl:flex-row lg:w-fit w-full lg:px-0 sm:px-[1rem] md:items-start items-center flex-col flex gap-5 pt-10">
             {[
               { label: "+91 78297 75684", href: "tel:+917829775684", itemProp: "telephone" },
               { label: "safwannkhan1@gmail.com", href: "mailto:safwannkhan1@gmail.com", itemProp: "email" },
@@ -240,7 +241,7 @@ export const Footer = () => {
                 <a
                   href={href}
                   itemProp={itemProp}
-                  className="group relative inline-flex min-h-[44px] w-full items-center justify-center overflow-hidden rounded-full border border-white bg-sec px-6 py-3 font-medium text-white hover:border-transparent lg:w-fit"
+                  className="group relative inline-flex min-h-[44px] w-full items-center justify-center overflow-hidden rounded-full border border-white bg-sec px-4 sm:px-6 py-3 font-medium text-white hover:border-transparent lg:w-fit whitespace-nowrap"
                 >
                   <span className="relative z-10 transition-colors duration-300 group-hover:text-sec">
                     {label}

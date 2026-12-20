@@ -72,7 +72,7 @@ export default function AboutExpertise() {
             </div>
 
             {/* Title */}
-            <h3 className="md:text-[1.5rem] text-[1.3rem] text-nowrap font-cabinetGrotesk font-semibold text-black group-hover:text-sec transition-colors">
+            <h3 className="md:text-[1.5rem] text-[1.3rem] text-balance font-cabinetGrotesk font-semibold text-black group-hover:text-sec transition-colors">
               {item.title}
             </h3>
 
