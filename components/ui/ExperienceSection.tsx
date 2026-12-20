@@ -1,12 +1,13 @@
 "use client";
 
+import { WordReveal, Words } from "./WordReveal";
+
 import React, { useRef } from "react";
 import {
   motion,
   useScroll,
   useTransform,
   useInView,
-  type Variants,
 } from "framer-motion";
 import { useScrollSpring } from "./useScrollSpring";
 
@@ -83,54 +84,8 @@ const experiences: ExperienceItem[] = [
   },
 ];
 
-const wordVariant: Variants = {
-  hidden: { y: "110%", rotateX: -15, opacity: 0 },
-  visible: {
-    y: 0,
-    rotateX: 0,
-    opacity: 1,
-    transition: { duration: 0.7, ease: [0.33, 1, 0.68, 1] },
-  },
-};
-
 const headlineWords =
   "Explore my journey and the technologies that define my craft.".split(" ");
-
-// Word by word reveal component with safe headroom clipping to prevent top clipping
-const AnimatedWords = ({
-  text,
-  className = "",
-}: {
-  text: string;
-  className?: string;
-}) => {
-  const words = text.split(" ");
-  return (
-    <div className={className}>
-      {words.map((word, i) => (
-        <span
-          key={i}
-          className="inline-block mr-[0.3em]"
-          style={{
-            lineHeight: 1.25,
-            clipPath: "polygon(-10% -50%, 110% -50%, 110% 100%, -10% 100%)",
-          }}
-        >
-          <motion.span
-            variants={wordVariant}
-            style={{
-              transformOrigin: "center bottom",
-              transformStyle: "preserve-3d",
-            }}
-            className="inline-block"
-          >
-            {word}
-          </motion.span>
-        </span>
-      ))}
-    </div>
-  );
-};
 
 // Individual milestone row component
 const ExperienceRow = ({
@@ -161,11 +116,7 @@ const ExperienceRow = ({
       />
 
       {/* Experience Content Box */}
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ staggerChildren: 0.04 }}
+      <WordReveal stagger={40} duration={700}
         className={`experience-content experience-content-${index} z-20 relative w-full ${
           isLeft
             ? "md:w-[45%] md:mr-auto pl-14 pr-4 md:pl-0 md:pr-16 lg:pr-20 text-left md:text-right"
@@ -174,12 +125,12 @@ const ExperienceRow = ({
       >
         {/* Company Name */}
         <div className="font-cabinet font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl mb-2 lg:mb-4 leading-tight text-sec">
-          <AnimatedWords text={exp.company} />
+          <Words words={exp.company.split(" ")} />
         </div>
 
         {/* Role & Job Type */}
         <div className="font-cabinet text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-light mb-2 lg:mb-3 leading-snug text-sec/75">
-          <AnimatedWords text={`${exp.role} ${exp.type}`} />
+          <Words words={`${exp.role} ${exp.type}`.split(" ")} />
         </div>
 
         {/* Description */}
@@ -188,14 +139,14 @@ const ExperienceRow = ({
             isLeft ? "md:ml-auto" : ""
           }`}
         >
-          <AnimatedWords text={exp.description} />
+          <Words words={exp.description.split(" ")} />
         </div>
 
         {/* Date Period Badge */}
         <div className="font-cabinet text-xs sm:text-sm md:text-base font-light text-sec/50">
-          <AnimatedWords text={exp.period} />
+          <Words words={exp.period.split(" ")} />
         </div>
-      </motion.div>
+      </WordReveal>
     </div>
   );
 };
@@ -264,37 +215,9 @@ export const ExperienceSection = () => {
       {/* Section Header */}
       <div className="text-center mb-16 md:mb-24 lg:mb-32 max-w-4xl mx-auto px-4 z-20 relative">
         <h3 className="lg:text-4xl text-2xl md:text-3xl font-bold leading-tight mb-4 font-cabinet">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ staggerChildren: 0.03 }}
-            className="experience-text font-cabinet font-bold leading-tight text-sec"
-            style={{ perspective: "1000px" }}
-          >
-            {headlineWords.map((word, i) => (
-              <span
-                key={i}
-                className="inline-block mr-[0.3em]"
-                style={{
-                  lineHeight: 1.25,
-                  clipPath:
-                    "polygon(-10% -50%, 110% -50%, 110% 100%, -10% 100%)",
-                }}
-              >
-                <motion.span
-                  variants={wordVariant}
-                  style={{
-                    transformOrigin: "center bottom",
-                    transformStyle: "preserve-3d",
-                  }}
-                  className="inline-block"
-                >
-                  {word}
-                </motion.span>
-              </span>
-            ))}
-          </motion.div>
+          <WordReveal as="span" className="experience-text block font-cabinet font-bold leading-tight text-sec" perspective stagger={30} duration={700}>
+            <Words words={headlineWords} />
+          </WordReveal>
         </h3>
       </div>
 

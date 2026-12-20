@@ -1,12 +1,13 @@
 "use client";
 
+import { WordReveal, Words } from "./WordReveal";
+
 import React, { useRef } from "react";
 import Link from "next/link";
 import {
   motion,
   useScroll,
   useTransform,
-  type Variants,
 } from "framer-motion";
 import { useScrollSpring } from "./useScrollSpring";
 
@@ -19,16 +20,6 @@ const secondaryBio =
   "I specialize in developing SaaS platforms, AI-driven products, and interactive 3D web experiences using technologies like Next.js, Node.js, and Three.js.".split(
     " "
   );
-
-const wordAnimation: Variants = {
-  hidden: { y: "100%", rotateX: -15, opacity: 0 },
-  visible: {
-    y: 0,
-    rotateX: 0,
-    opacity: 1,
-    transition: { duration: 0.8, ease: [0.33, 1, 0.68, 1] },
-  },
-};
 
 const aboutLetters = "About Me".split("");
 
@@ -74,36 +65,9 @@ export const HomeIntro = () => {
         className="z-[60] text-white text-xl leading-2 lg:text-4xl xl:text-5xl text-center lg:xl:mb-4 pt-10 xl:max-w-6xl lg:max-w-5xl w-full mx-auto px-4"
         style={{ perspective: "1000px" }}
       >
-        <motion.h2
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ staggerChildren: 0.02 }}
-          style={{ perspective: "1000px" }}
-          className="inline"
-        >
-          {primaryBio.map((word, i) => (
-            <span
-              key={i}
-              className="inline-block overflow-hidden mr-[0.3em]"
-              style={{
-                lineHeight: 1,
-                clipPath: "polygon(0px 0%, 100% 0%, 100% 100%, 0% 100%)",
-              }}
-            >
-              <motion.span
-                variants={wordAnimation}
-                style={{
-                  transformOrigin: "center bottom",
-                  transformStyle: "preserve-3d",
-                }}
-                className="inline-block mb-[0.2rem]"
-              >
-                {word}
-              </motion.span>
-            </span>
-          ))}
-        </motion.h2>
+        <WordReveal as="h2" className="inline" perspective distance={100}>
+          <Words words={primaryBio} compact />
+        </WordReveal>
       </div>
 
       {/* Secondary Sub-paragraph Block with 3D Word Reveal */}
@@ -111,36 +75,9 @@ export const HomeIntro = () => {
         className="text-white text-lg md:text-2xl lg:text-2xl xl:text-3xl text-center mb-1 max-w-5xl mx-auto px-4"
         style={{ perspective: "1000px" }}
       >
-        <motion.p
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ staggerChildren: 0.015, delayChildren: 0.15 }}
-          style={{ perspective: "1000px" }}
-          className="inline"
-        >
-          {secondaryBio.map((word, i) => (
-            <span
-              key={i}
-              className="inline-block overflow-hidden mr-[0.3em]"
-              style={{
-                lineHeight: 1,
-                clipPath: "polygon(0px 0%, 100% 0%, 100% 100%, 0% 100%)",
-              }}
-            >
-              <motion.span
-                variants={wordAnimation}
-                style={{
-                  transformOrigin: "center bottom",
-                  transformStyle: "preserve-3d",
-                }}
-                className="inline-block mb-[0.2rem]"
-              >
-                {word}
-              </motion.span>
-            </span>
-          ))}
-        </motion.p>
+        <WordReveal as="p" className="inline" perspective distance={100} stagger={15} delay={150}>
+          <Words words={secondaryBio} compact />
+        </WordReveal>
       </div>
 
 

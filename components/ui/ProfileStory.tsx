@@ -1,5 +1,7 @@
 "use client";
 
+import { WordReveal, Words } from "./WordReveal";
+
 import React, { useRef, useState, useLayoutEffect } from "react";
 import {
   motion,
@@ -8,7 +10,6 @@ import {
   useVelocity,
   useMotionValue,
   wrap,
-  type Variants,
 } from "framer-motion";
 import { useVisibleFrame } from "./useVisibleFrame";
 import { useScrollSpring } from "./useScrollSpring";
@@ -177,16 +178,6 @@ const servicesData = [
     ),
   },
 ];
-
-const wordAnimation: Variants = {
-  hidden: { y: "110%", rotateX: -15, opacity: 0 },
-  visible: {
-    y: 0,
-    rotateX: 0,
-    opacity: 1,
-    transition: { duration: 0.8, ease: [0.33, 1, 0.68, 1] },
-  },
-};
 
 // Slightly overdamped so a wheel step settles without bouncing at either edge.
 const revealSpring = { stiffness: 220, damping: 29, mass: 0.85, restDelta: 0.0005 };
@@ -478,34 +469,9 @@ export const ProfileStory = () => {
                   className="text-3xl lg:text-4xl font-medium leading-snug"
                   style={{ perspective: "1000px" }}
                 >
-                  <motion.div
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.1 }}
-                    transition={{ staggerChildren: 0.02 }}
-                  >
-                    {narrativeText.map((word, i) => (
-                      <span
-                        key={i}
-                        className="inline-block mr-[0.3em]"
-                        style={{
-                          lineHeight: 1.25,
-                          clipPath: "polygon(-10% -50%, 110% -50%, 110% 100%, -10% 100%)",
-                        }}
-                      >
-                        <motion.span
-                          variants={wordAnimation}
-                          style={{
-                            transformOrigin: "center bottom",
-                            transformStyle: "preserve-3d",
-                          }}
-                          className="inline-block"
-                        >
-                          {word}
-                        </motion.span>
-                      </span>
-                    ))}
-                  </motion.div>
+                  <WordReveal threshold={0.1}>
+                    <Words words={narrativeText} />
+                  </WordReveal>
                 </div>
 
                 {/* Right Paragraph */}
@@ -514,37 +480,9 @@ export const ProfileStory = () => {
                     className="text-lg md:text-xl leading-relaxed"
                     style={{ perspective: "1000px" }}
                   >
-                    <motion.div
-                      initial="hidden"
-                      whileInView="visible"
-                      viewport={{ once: true, amount: 0.1 }}
-                      transition={{
-                        staggerChildren: 0.012,
-                        delayChildren: 0.15,
-                      }}
-                    >
-                      {storyParagraph.map((word, i) => (
-                        <span
-                          key={i}
-                          className="inline-block mr-[0.3em]"
-                          style={{
-                            lineHeight: 1.3,
-                            clipPath: "polygon(-10% -50%, 110% -50%, 110% 100%, -10% 100%)",
-                          }}
-                        >
-                          <motion.span
-                            variants={wordAnimation}
-                            style={{
-                              transformOrigin: "center bottom",
-                              transformStyle: "preserve-3d",
-                            }}
-                            className="inline-block"
-                          >
-                            {word}
-                          </motion.span>
-                        </span>
-                      ))}
-                    </motion.div>
+                    <WordReveal threshold={0.1} stagger={12} delay={150}>
+                      <Words words={storyParagraph} paragraph />
+                    </WordReveal>
                   </div>
                 </div>
               </div>
@@ -603,34 +541,9 @@ export const ProfileStory = () => {
               className="text-sec text-3xl lg:text-4xl font-medium leading-[1.1] lg:px-4 px-1 text-center"
               style={{ perspective: "1000px" }}
             >
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ staggerChildren: 0.02 }}
-              >
-                {servicesHeadline.map((word, i) => (
-                  <span
-                    key={i}
-                    className="inline-block mr-[0.3em] overflow-hidden"
-                    style={{
-                      lineHeight: 1,
-                      clipPath: "polygon(0px 0%, 100% 0%, 100% 100%, 0% 100%)",
-                    }}
-                  >
-                    <motion.span
-                      variants={wordAnimation}
-                      style={{
-                        transformOrigin: "center bottom",
-                        transformStyle: "preserve-3d",
-                      }}
-                      className="inline-block mb-[0.2rem]"
-                    >
-                      {word}
-                    </motion.span>
-                  </span>
-                ))}
-              </motion.div>
+              <WordReveal>
+                <Words words={servicesHeadline} compact />
+              </WordReveal>
             </div>
           </div>
 

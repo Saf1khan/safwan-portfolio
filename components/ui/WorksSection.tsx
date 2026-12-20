@@ -1,23 +1,14 @@
 "use client";
 
+import { WordReveal, Words } from "./WordReveal";
+
 import React from "react";
-import { motion, type Variants } from "framer-motion";
 import Link from "next/link";
 
 const headlineWords =
   "Discover my latest work and creative solutions that bring ideas to life".split(
     " "
   );
-
-const wordAnimation: Variants = {
-  hidden: { y: "110%", rotateX: -15, opacity: 0 },
-  visible: {
-    y: 0,
-    rotateX: 0,
-    opacity: 1,
-    transition: { duration: 0.8, ease: [0.33, 1, 0.68, 1] },
-  },
-};
 
 interface Project {
   id: string;
@@ -72,35 +63,9 @@ export const WorksSection = () => {
           className="text-sec w-full text-3xl lg:text-4xl font-medium max-w-3xl mb-8 sm:mb-12 leading-[1.3] lg:px-4 px-1"
           style={{ perspective: "1000px" }}
         >
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ staggerChildren: 0.02 }}
-          >
-            {headlineWords.map((word, i) => (
-              <span
-                key={i}
-                className="inline-block mr-[0.3em]"
-                style={{
-                  lineHeight: 1.25,
-                  clipPath:
-                    "polygon(-10% -50%, 110% -50%, 110% 100%, -10% 100%)",
-                }}
-              >
-                <motion.span
-                  variants={wordAnimation}
-                  style={{
-                    transformOrigin: "center bottom",
-                    transformStyle: "preserve-3d",
-                  }}
-                  className="inline-block"
-                >
-                  {word}
-                </motion.span>
-              </span>
-            ))}
-          </motion.div>
+          <WordReveal>
+            <Words words={headlineWords} />
+          </WordReveal>
         </div>
 
         {/* 2-Column Responsive Project Grid */}
