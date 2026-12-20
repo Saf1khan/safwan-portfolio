@@ -1,5 +1,5 @@
 import React from "react";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import CurveEntrance from "@/components/ui/CurveEntrance";
 import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
@@ -12,11 +12,11 @@ import AboutArsenal from "@/components/about/AboutArsenal";
 import SlidingBars from "@/components/ui/SlidingBars";
 import AboutCTA from "@/components/about/AboutCTA";
 
-export const metadata: Metadata = {
-  title: "About | Safwan Khan",
-  description:
-    "About Safwan Khan — Full-Stack Developer crafting fast, scalable, and immersive digital experiences.",
-};
+export const metadata = pageMetadata(
+  "/about",
+  "About | Safwan Khan",
+  "About Safwan Khan — Full-Stack Developer crafting fast, scalable, and immersive digital experiences.",
+);
 
 export default function AboutPage() {
   return (

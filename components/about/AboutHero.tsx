@@ -51,7 +51,7 @@ export default function AboutHero() {
     <div className="item px-[0.8rem] md:px-[2rem] flex md:flex-row gap-7 flex-col justify-between relative">
       <div className="pt-12 pb-7">
           {/* Animated Title: About Me */}
-          <motion.div
+          <motion.h1 aria-label={titleWords.join(" ")}
             className="works-title text-5xl md:text-6xl lg:text-8xl font-cabinetGrotesk leading-tight text-black mb-6 md:mb-8"
             style={{ perspective: "1000px" }}
             initial="hidden"
@@ -80,7 +80,7 @@ export default function AboutHero() {
                 </motion.span>
               </span>
             ))}
-          </motion.div>
+          </motion.h1>
 
           {/* Animated Bio: 3D perspective word roll */}
           <motion.div

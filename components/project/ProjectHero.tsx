@@ -57,7 +57,7 @@ export default function ProjectHero({ project }: ProjectHeroProps) {
         <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 lg:gap-12 items-start justify-between mb-6 sm:mb-8 lg:mb-12">
           {/* Left Column: Project Title */}
           <div className="w-full lg:w-auto">
-            <h1 className="project-title font-cabinetGrotesk text-[2rem] sm:text-[2.5rem] md:text-[3.5rem] lg:text-[5rem] font-bold leading-[1.1] sm:leading-tight lg:leading-none">
+            <h1 aria-label={project.title} className="project-title font-cabinetGrotesk text-[2rem] sm:text-[2.5rem] md:text-[3.5rem] lg:text-[5rem] font-bold leading-[1.1] sm:leading-tight lg:leading-none">
               <motion.span
                 style={{ perspective: "1000px" }}
                 initial="hidden"

@@ -1,16 +1,16 @@
 import React from "react";
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import CurveEntrance from "@/components/ui/CurveEntrance";
 import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
 import WorksHero from "@/components/works/WorksHero";
 import WorksFlowingList from "@/components/works/WorksFlowingList";
 
-export const metadata: Metadata = {
-  title: "Works | Safwan Khan",
-  description:
-    "Discover the latest projects and creative solutions by Safwan Khan — Full-Stack Developer and UI/UX Designer.",
-};
+export const metadata = pageMetadata(
+  "/works",
+  "Works | Safwan Khan",
+  "Discover the latest projects and creative solutions by Safwan Khan — Full-Stack Developer and UI/UX Designer.",
+);
 
 export default function WorksPage() {
   return (

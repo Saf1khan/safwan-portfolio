@@ -40,9 +40,9 @@ const RollingLink: React.FC<RollingLinkProps> = ({ href, text, isExternal = fals
         href={href}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        className="block cursor-pointer"
+        className="block min-h-6 cursor-pointer"
       >
-        <h1
+        <div
           className="Footertext text-[0.95rem] cursor-pointer hover:text-gray-400 text-gray-300 transition-colors"
           style={{ translate: "none", rotate: "none", scale: "none", transform: "translate(0px, 0px)" }}
         >
@@ -85,7 +85,7 @@ const RollingLink: React.FC<RollingLinkProps> = ({ href, text, isExternal = fals
               ))}
             </div>
           </div>
-        </h1>
+        </div>
       </Anchor>
     </div>
   );
@@ -158,12 +158,12 @@ export const Footer = () => {
               {/* Column 1: LINKS */}
               <div className="flex flex-col gap-2">
                 <div className="overflow-hidden">
-                  <h1
-                    className="Footertext opacity-50 text-sm"
+                  <h2
+                    className="Footertext opacity-65 text-sm"
                     style={{ translate: "none", rotate: "none", scale: "none", transform: "translate(0px, 0px)" }}
                   >
                     LINKS
-                  </h1>
+                  </h2>
                 </div>
                 <div className="flex gap-1 flex-col whitespace-nowrap leading-6">
                   <RollingLink href="/" text="Home" />
@@ -176,12 +176,12 @@ export const Footer = () => {
               {/* Column 2: SOCIALS */}
               <div className="flex flex-col gap-2">
                 <div className="overflow-hidden">
-                  <h1
-                    className="Footertext opacity-50 text-sm"
+                  <h2
+                    className="Footertext opacity-65 text-sm"
                     style={{ translate: "none", rotate: "none", scale: "none", transform: "translate(0px, 0px)" }}
                   >
                     SOCIALS
-                  </h1>
+                  </h2>
                 </div>
                 <div className="flex gap-1 flex-col whitespace-nowrap leading-6">
                   <RollingLink
@@ -204,12 +204,12 @@ export const Footer = () => {
               {/* Column 3: LOCAL TIME */}
               <div className="flex flex-col gap-2">
                 <div className="overflow-hidden">
-                  <h1
-                    className="Footertext opacity-50 text-sm"
+                  <h2
+                    className="Footertext opacity-65 text-sm"
                     style={{ translate: "none", rotate: "none", scale: "none", transform: "translate(0px, 0px)" }}
                   >
                     LOCAL TIME
-                  </h1>
+                  </h2>
                 </div>
                 <div className="flex gap-1 flex-col whitespace-nowrap leading-6">
                   <div className="overflow-hidden">
@@ -226,12 +226,12 @@ export const Footer = () => {
               {/* Column 4: VERSION */}
               <div className="flex flex-col gap-2">
                 <div className="overflow-hidden">
-                  <h1
-                    className="Footertext opacity-50 text-sm"
+                  <h2
+                    className="Footertext opacity-65 text-sm"
                     style={{ translate: "none", rotate: "none", scale: "none", transform: "translate(0px, 0px)" }}
                   >
                     VERSION
-                  </h1>
+                  </h2>
                 </div>
                 <div className="flex gap-1 flex-col whitespace-nowrap leading-6">
                   <div className="overflow-hidden">

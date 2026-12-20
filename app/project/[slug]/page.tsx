@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import React from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -24,10 +25,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getProjectBySlug(slug);
   if (!project) notFound();
-  return {
-    title: `${project.title} | Safwan Khan`,
-    description: `${project.title} - ${project.subtitle}. ${project.description}.`,
-  };
+  return pageMetadata(
+    "/project/" + project.slug,
+    `${project.title} | Safwan Khan`,
+    `${project.title} - ${project.subtitle}. ${project.description}.`,
+    project.image,
+  );
 }
 
 export default async function ProjectDetailPage({

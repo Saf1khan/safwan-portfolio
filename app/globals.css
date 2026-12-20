@@ -15,4 +15,10 @@
   body {
     @apply bg-main text-sec font-cabinet antialiased selection:bg-accent selection:text-sec;
   }
+
+  :where(a, button):focus-visible {
+    outline: 2px solid white;
+    outline-offset: -3px;
+    box-shadow: inset 0 0 0 5px #1e1e1e;
+  }
 }

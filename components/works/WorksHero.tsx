@@ -50,7 +50,7 @@ export default function WorksHero() {
   return (
     <div className="pt-12 pb-7 px-[1rem] lg:px-[2rem]">
       {/* Works Title with 3D Word Reveal */}
-      <motion.div
+      <motion.h1 aria-label={titleWords.join(" ")}
         className="works-title text-5xl md:text-6xl lg:text-8xl font-cabinetGrotesk leading-tight text-black mb-4 md:mb-6"
         style={{ perspective: "1000px" }}
         initial="hidden"
@@ -79,7 +79,7 @@ export default function WorksHero() {
             </motion.span>
           </span>
         ))}
-      </motion.div>
+      </motion.h1>
 
       {/* Description Paragraph with 3D Perspective Roll */}
       <div className="text-lg md:text-xl leading-relaxed max-w-3xl font-cabinetGrotesk">

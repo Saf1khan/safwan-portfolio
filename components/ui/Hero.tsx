@@ -130,46 +130,46 @@ export const Hero = () => {
 
       {/* Center Text Container Matching Exact DevTools Positioning */}
       <div className="flex max-lg:absolute max-lg:top-[6%] max-lg:w-full short-hero:left-0 short-hero:w-3/5 lg:-mt-[13rem] flex-col lg:flex-row justify-center items-center">
-        <motion.div
+        <motion.h1
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="flex flex-col item lg:px-0 px-[1rem] text-black z-50 justify-center short-hero:[&_.word]:leading-tight short-hero:[&_[itemprop=jobTitle]]:text-[5vw]"
         >
-          <div
+          <span
             style={{ clipPath: "polygon(0px 0%, 100% 0%, 100% 100%, 0px 100%)" }}
             className="words overflow-hidden lg:leading-[4rem] xl:leading-[5.6rem] md:leading-[3.2rem] leading-[2.5rem]"
           >
-            <h1
-              className="font-cabinetGrotesk text-[1.2rem] xs:text-[1.5rem] sm:text-[1.6rem] md:text-[1.65rem] lg:text-[1.6rem] text-center mb-1 lg:-mb-1 word"
+            <span
+              className="block font-cabinetGrotesk text-[1.2rem] xs:text-[1.5rem] sm:text-[1.6rem] md:text-[1.65rem] lg:text-[1.6rem] text-center mb-1 lg:-mb-1 word"
               itemProp="name"
             >
-              Hi! i’m Safwan
-            </h1>
-          </div>
-          <div
+              Hi! I’m Safwan
+            </span>
+          </span>
+          <span
             style={{ clipPath: "polygon(0px 0%, 100% 0%, 100% 100%, 0px 100%)" }}
             className="words overflow-hidden lg:leading-[4rem] xl:leading-[5.6rem] md:leading-[3.2rem] leading-[2.5rem]"
           >
-            <h1
-              className="font-cabinetGrotesk text-[clamp(1.65rem,9vw,3.5rem)] lg:text-[4rem] xl:text-[5.4rem] 2xl:text-[6rem] pb-1 text-center word"
+            <span
+              className="block font-cabinetGrotesk text-[clamp(1.65rem,9vw,3.5rem)] lg:text-[4rem] xl:text-[5.4rem] 2xl:text-[6rem] pb-1 text-center word"
               itemProp="jobTitle"
             >
               Full-stack Developer
-            </h1>
-          </div>
-          <div
+            </span>
+          </span>
+          <span
             style={{ clipPath: "polygon(0px 0%, 100% 0%, 100% 100%, 0px 100%)" }}
             className="words overflow-hidden lg:leading-[4rem] xl:leading-[5.6rem] md:leading-[3.2rem] leading-[2.5rem]"
           >
-            <h1
-              className="font-cabinetGrotesk text-[clamp(1.65rem,9vw,3.5rem)] lg:text-[4rem] xl:text-[5.4rem] 2xl:text-[6rem] pb-1 text-center word"
+            <span
+              className="block font-cabinetGrotesk text-[clamp(1.65rem,9vw,3.5rem)] lg:text-[4rem] xl:text-[5.4rem] 2xl:text-[6rem] pb-1 text-center word"
               itemProp="jobTitle"
             >
               UI &amp; UX Designer.
-            </h1>
-          </div>
-        </motion.div>
+            </span>
+          </span>
+        </motion.h1>
       </div>
 
       {/* Right Vertical Rotated Name Badge */}
@@ -180,11 +180,11 @@ export const Hero = () => {
       </div>
 
       {/* Scroll Down Indicator */}
-      <h1
+      <p
         className="item hidden lg:block font-cabinetGrotesk tracking-[1em] text-2xl cursor-default right-[50%] transform translate-x-[50%] absolute z-[100] bottom-[16%] text-black/80 select-none"
       >
         scroll down
-      </h1>
+      </p>
 
       {/* Liquid 3D Video Background Layer with Reference Site Exact Positioning */}
       <span className="absolute w-full max-lg:top-[calc(50%+1.25rem)] max-lg:-translate-y-1/2 max-lg:h-[min(84svh,calc(150%-25rem))] short-hero:w-2/5 short-hero:right-0 short-hero:top-[30%] short-hero:h-full 2xl:-top-[5.5rem] xl:-top-[5rem] lg:-top-[6rem] lg:-right-3 -z-10 pointer-events-none">
@@ -192,6 +192,7 @@ export const Hero = () => {
           <span className="item w-full h-[5rem] bg-main absolute -bottom-[8rem] right-0 z-20"></span>
           <video
             ref={videoRef}
+            aria-hidden="true"
             loop
             autoPlay
             playsInline
