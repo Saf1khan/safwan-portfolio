@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useLayoutEffect } from "react";
 import {
   motion,
   useScroll,
@@ -274,7 +274,8 @@ export const ProfileStory = () => {
   const cardsTrackRef = useRef<HTMLDivElement>(null);
   const [travel, setTravel] = useState(0);
 
-  useEffect(() => {
+  // Size the pinned section before paint so Back restores against the final page height.
+  useLayoutEffect(() => {
     const track = cardsTrackRef.current;
     const section = servicesSectionRef.current;
     if (!track || !section) return;
@@ -597,9 +598,9 @@ export const ProfileStory = () => {
           }
         >
           {/* Section Headline */}
-          <div className="flex flex-col text-left items-center max-w-3xl justify-center mx-auto mb-8 lg:mb-12 short-services:mb-4 px-4 shrink-0 relative z-[50]">
+          <div className="flex flex-col text-left items-center max-w-3xl short-services:max-w-5xl justify-center mx-auto mb-8 lg:mb-12 short-services:mb-3 px-4 shrink-0 relative z-[50]">
             <div
-              className="text-sec text-3xl lg:text-4xl short-services:text-2xl font-medium leading-[1.1] lg:px-4 px-1 text-center"
+              className="text-sec text-3xl lg:text-4xl font-medium leading-[1.1] lg:px-4 px-1 text-center"
               style={{ perspective: "1000px" }}
             >
               <motion.div
