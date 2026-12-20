@@ -290,55 +290,22 @@ export const ProfileStory = () => {
   // 4. Services Section Pinned Horizontal Scroll
   const servicesSectionRef = useRef<HTMLDivElement>(null);
   const cardsTrackRef = useRef<HTMLDivElement>(null);
-  const [isHorizontal, setIsHorizontal] = useState(false);
-  const [maxScroll, setMaxScroll] = useState(0);
+  const [travel, setTravel] = useState(0);
 
   useEffect(() => {
-    const updateDimensions = () => {
-      const horizontal = window.innerWidth >= 768;
-      setIsHorizontal(horizontal);
-      if (cardsTrackRef.current && horizontal) {
-        const track = cardsTrackRef.current;
-        const computedStyle = window.getComputedStyle(track);
-        const paddingLeft = parseFloat(computedStyle.paddingLeft) || 64;
-        const paddingRight = parseFloat(computedStyle.paddingRight) || 80;
+    const track = cardsTrackRef.current;
+    const section = servicesSectionRef.current;
+    if (!track || !section) return;
 
-        let childrenWidth = 0;
-        for (let i = 0; i < track.children.length; i++) {
-          childrenWidth += (track.children[i] as HTMLElement).offsetWidth;
-        }
-
-        const trackWidth = Math.max(
-          track.scrollWidth,
-          childrenWidth + paddingLeft + paddingRight
-        );
-        const viewportWidth = window.innerWidth;
-        const cardWidth = (track.children[0] as HTMLElement)?.offsetWidth || 480;
-        const centerOffset = Math.max(0, (viewportWidth - cardWidth) / 2);
-        const minScrollToCenterCard4 = Math.max(0, (track.children.length - 1) * cardWidth - centerOffset + paddingLeft);
-        // Total scroll distance needed so Card 04 rests fully visible and centered on screen
-        const toScroll = Math.max(trackWidth - viewportWidth + 140, minScrollToCenterCard4);
-        setMaxScroll(toScroll);
-      }
+    // The track includes both gutters. Stacked cards and rows that fit need no pin.
+    const measure = () => {
+      setTravel(Math.max(0, track.offsetWidth - section.clientWidth));
     };
-
-    updateDimensions();
-    const timer = setTimeout(updateDimensions, 150);
-
-    const resizeObserver = new ResizeObserver(() => {
-      updateDimensions();
-    });
-
-    if (cardsTrackRef.current) {
-      resizeObserver.observe(cardsTrackRef.current);
-    }
-    window.addEventListener("resize", updateDimensions);
-
-    return () => {
-      clearTimeout(timer);
-      resizeObserver.disconnect();
-      window.removeEventListener("resize", updateDimensions);
-    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    observer.observe(section);
+    measure();
+    return () => observer.disconnect();
   }, []);
 
   const { scrollYProgress: servicesScroll } = useScroll({
@@ -346,15 +313,8 @@ export const ProfileStory = () => {
     offset: ["start start", "end end"],
   });
 
-  const cardsX = useTransform(servicesScroll, (progress) => {
-    if (!isHorizontal || maxScroll <= 0) return 0;
-    // Map progress 0 -> 0.70 to 0 -> -maxScroll
-    // By progress = 0.70, Card 04 is 100% fully visible and settled in the viewport
-    // From 0.70 -> 1.0, stay locked at -maxScroll so Card 04 can be comfortably read
-    // before the sticky section unpins and the page scrolls up to WorksSection
-    const clampedProgress = Math.min(Math.max(0, progress) / 0.70, 1);
-    return -clampedProgress * maxScroll;
-  });
+  // One pixel of vertical travel moves the row one pixel, right up to release.
+  const cardsX = useTransform(servicesScroll, [0, 1], [0, -travel]);
 
   return (
     <>
@@ -641,17 +601,16 @@ export const ProfileStory = () => {
     {/* 
       Section 2: Services Section
       - Top-level sibling outside containerRef so position:sticky works without being broken by overflow-hidden!
-      - Height: 350vh provides ample pinned scroll distance.
       - Headline and cards stay sticky centered at top-0 while cards slide horizontally.
     */}
     <div
       ref={servicesSectionRef}
       className="w-full relative z-[20] font-cabinet select-none text-sec bg-main"
-      style={{ height: isHorizontal ? "350vh" : "auto" }}
+      style={{ height: travel > 0 ? `calc(100vh + ${travel}px)` : "auto" }}
     >
         <div
           className={
-            isHorizontal
+            travel > 0
               ? "sticky top-0 h-screen w-full flex flex-col justify-center overflow-hidden py-8 z-[50]"
               : "relative h-auto w-full py-16 flex flex-col z-[50]"
           }
@@ -702,12 +661,8 @@ export const ProfileStory = () => {
           <div className="relative w-full flex items-center overflow-visible shrink-0 z-[50]">
             <motion.div
               ref={cardsTrackRef}
-              style={{ x: isHorizontal ? cardsX : 0 }}
-              className={
-                isHorizontal
-                  ? "flex flex-row w-max pl-4 sm:pl-8 lg:pl-16 pr-8 sm:pr-12 lg:pr-20"
-                  : "flex flex-col w-full px-4 gap-6"
-              }
+              style={{ x: cardsX }}
+              className="mx-auto flex w-full shrink-0 flex-col gap-6 px-4 md:w-max md:flex-row md:gap-0 md:px-8 lg:px-16"
             >
               {servicesData.map((service, index) => {
                 const isLast = index === servicesData.length - 1;
