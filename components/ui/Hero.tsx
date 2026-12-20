@@ -181,7 +181,8 @@ export const Hero = () => {
             loop
             autoPlay
             playsInline
-            preload="auto"
+            poster="/videos/glassy-poster.webp"
+            preload="metadata"
             muted
             className="obj3d w-full h-full object-cover"
             style={{
@@ -194,7 +195,7 @@ export const Hero = () => {
             }}
           >
             <source
-              src="/videos/glassyObj.mp4"
+              src="/videos/glassy-loop.mp4"
               type="video/mp4"
             />
             Your browser does not support the video tag.
