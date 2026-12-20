@@ -39,7 +39,7 @@ function sampleWord(word: string, width: number, height: number, gap: number) {
   return dots;
 }
 
-export default function HalftoneWordmarkFooter({ wordmark }: { wordmark: string }) {
+export default function HalftoneCanvas({ wordmark }: { wordmark: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -175,9 +175,6 @@ export default function HalftoneWordmarkFooter({ wordmark }: { wordmark: string 
   }, [wordmark]);
 
   return (
-    <h2 className="relative aspect-[5/1] w-full shrink-0 select-none overflow-hidden text-center text-[22vw] font-extrabold leading-none">
-      {wordmark}
-      <canvas ref={ref} aria-hidden="true" className="absolute inset-0 h-full w-full" />
-    </h2>
+    <canvas ref={ref} aria-hidden="true" className="absolute inset-0 h-full w-full" />
   );
 }

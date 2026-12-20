@@ -1,10 +1,23 @@
 "use client";
 
-import HalftoneWordmarkFooter from "./halftone-wordmark-footer";
+import dynamic from "next/dynamic";
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { useScrollSpring } from "./useScrollSpring";
+
+const HalftoneCanvas = dynamic(() => import("./halftone-wordmark-footer"));
+
+function FooterWordmark({ wordmark }: { wordmark: string }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  const nearby = useInView(ref, { once: true, margin: "600px 0px" });
+  return (
+    <h2 ref={ref} className="relative aspect-[5/1] w-full shrink-0 select-none overflow-hidden text-center text-[22vw] font-extrabold leading-none">
+      {wordmark}
+      {nearby && <HalftoneCanvas wordmark={wordmark} />}
+    </h2>
+  );
+}
 
 // Rolling text link with per-character staggered wave animation on hover matching inspect markup
 interface RollingLinkProps {
@@ -259,7 +272,7 @@ export const Footer = () => {
           </div>
         </div>
 
-        <HalftoneWordmarkFooter wordmark="SAFWAN" />
+        <FooterWordmark wordmark="SAFWAN" />
 
         {/* Structured Schema Data */}
         <div style={{ display: "none" }}>

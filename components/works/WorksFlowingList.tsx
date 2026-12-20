@@ -197,7 +197,8 @@ function MenuItem({ project }: { project: ProjectItem }) {
               height: "100%",
               flexShrink: 0,
               willChange: "transform",
-              animation: "marquee 40s linear 0s infinite normal none running",
+              animation: "marquee 40s linear infinite",
+              animationPlayState: isHovered ? "running" : "paused",
             }}
           >
             {Array.from({ length: 6 }).map((_, idx) => (
@@ -242,7 +243,8 @@ function MenuItem({ project }: { project: ProjectItem }) {
               height: "100%",
               flexShrink: 0,
               willChange: "transform",
-              animation: "marquee 40s linear 0s infinite normal none running",
+              animation: "marquee 40s linear infinite",
+              animationPlayState: isHovered ? "running" : "paused",
             }}
           >
             {Array.from({ length: 6 }).map((_, idx) => (

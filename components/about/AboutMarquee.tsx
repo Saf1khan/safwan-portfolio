@@ -7,10 +7,10 @@ import {
   useVelocity,
   useMotionValue,
   useTransform,
-  useAnimationFrame,
   wrap,
 } from "framer-motion";
 import { useScrollSpring } from "../ui/useScrollSpring";
+import { useVisibleFrame } from "../ui/useVisibleFrame";
 
 // Starburst Layer_2 SVG matching reference site
 const Layer2Starburst = ({ className }: { className?: string }) => (
@@ -51,7 +51,8 @@ export default function AboutMarquee() {
   // Base cruising velocity in % per second (gentle, readable, elegant)
   const baseVelocity = 0.9;
 
-  useAnimationFrame((_t, delta) => {
+  const marqueeRef = useRef<HTMLDivElement>(null);
+  useVisibleFrame(marqueeRef, (delta) => {
     const dt = delta / 1000;
     const vFactor = velocityFactor.get();
 
@@ -76,7 +77,7 @@ export default function AboutMarquee() {
 
   return (
     <div className="item font-semibold relative w-full overflow-hidden text-[3rem] md:text-[7rem] lg:text-[8rem] h-full lg:py-28 py-20 font-cabinet select-none">
-      <div className="w-full overflow-hidden flex items-center justify-center">
+      <div ref={marqueeRef} className="w-full overflow-hidden flex items-center justify-center">
         <div
           className="infinit-text whitespace-nowrap flex overflow-hidden items-center w-full"
           style={{

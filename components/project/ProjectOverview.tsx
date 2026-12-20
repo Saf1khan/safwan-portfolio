@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useRef } from "react";
+import { useVisibleFrame } from "../ui/useVisibleFrame";
 import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import type { ProjectData } from "@/lib/projects-data";
@@ -189,7 +190,8 @@ function OtherProjectMenuItem({ project }: { project: ProjectData }) {
               height: "100%",
               flexShrink: 0,
               willChange: "transform",
-              animation: "marquee 40s linear 0s infinite normal none running",
+              animation: "marquee 40s linear infinite",
+              animationPlayState: isHovered ? "running" : "paused",
             }}
           >
             {Array.from({ length: 6 }).map((_, i) => (
@@ -233,7 +235,8 @@ function OtherProjectMenuItem({ project }: { project: ProjectData }) {
               height: "100%",
               flexShrink: 0,
               willChange: "transform",
-              animation: "marquee 40s linear 0s infinite normal none running",
+              animation: "marquee 40s linear infinite",
+              animationPlayState: isHovered ? "running" : "paused",
             }}
           >
             {Array.from({ length: 6 }).map((_, i) => (
@@ -275,18 +278,15 @@ function OtherProjectMenuItem({ project }: { project: ProjectData }) {
 }
 
 export default function ProjectOverview({ project }: ProjectOverviewProps) {
-  // SVG curved loop animation offset
-  const [startOffset, setStartOffset] = useState(-500);
+  const curveRef = useRef<HTMLDivElement>(null);
+  const textRef = useRef<SVGTextPathElement>(null);
+  const distance = useRef(500);
 
-  useEffect(() => {
-    let animId: number;
-    const animate = () => {
-      setStartOffset((prev) => (prev <= -2800 ? 0 : prev - 1.2));
-      animId = requestAnimationFrame(animate);
-    };
-    animId = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(animId);
-  }, []);
+  useVisibleFrame(curveRef, (delta) => {
+    // Preserve the original 1.2px per frame at 60Hz across refresh rates.
+    distance.current = (distance.current + 72 * delta / 1000) % 2800;
+    textRef.current?.setAttribute("startOffset", `-${distance.current}px`);
+  });
 
   const otherProjects = projectsData.filter((p) => p.slug !== project.slug);
 
@@ -618,6 +618,7 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
         {/* Curved loop SVG marquee */}
         <div className="mb-8 sm:mb-12 md:mb-16">
           <div
+            ref={curveRef}
             className="CurvedLoop_curvedLoopJacket__Rw6fg"
             style={{ visibility: "visible", cursor: "grab" }}
           >
@@ -648,7 +649,8 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
               >
                 <textPath
                   href="#project-other-curve"
-                  startOffset={`${startOffset}px`}
+                  ref={textRef}
+                  startOffset="-500px"
                   xmlSpace="preserve"
                 >
                   Other Projects ✦ Explore More ✦ Creative Work ✦&nbsp;Other Projects
