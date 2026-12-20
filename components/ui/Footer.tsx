@@ -1,5 +1,6 @@
 "use client";
 
+import HalftoneWordmarkFooter from "./halftone-wordmark-footer";
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 
@@ -104,8 +105,6 @@ export const Footer = () => {
   const curveScaleY = useTransform(scrollYProgress, [0, 1], [0.5, 0]);
   const smoothCurveScaleY = useSpring(curveScaleY, { stiffness: 120, damping: 25 });
 
-  const nameLetters = "SAFWAN".split("");
-
   return (
     <footer
       ref={footerRef}
@@ -130,7 +129,7 @@ export const Footer = () => {
       </motion.div>
 
       {/* 2. Main Footer Body */}
-      <div className="font-cabinetGrotesk h-[80vh] z-30 lg:h-[100vh] flex flex-col justify-between text-white lg:pt-24 pt-[2rem] px-[1rem] lg:px-[2rem] relative bg-sec">
+      <div className="font-cabinetGrotesk min-h-[80vh] z-30 lg:min-h-screen gap-12 flex flex-col justify-between text-white lg:pt-24 pt-[2rem] px-[1rem] lg:px-[2rem] relative bg-sec">
         {/* Top Content Row: Navigation, Socials, Local Time, Version, and Buttons */}
         <div className="flex flex-col lg:flex-row justify-between w-full">
           {/* Left Columns Grid */}
@@ -261,43 +260,21 @@ export const Footer = () => {
           </div>
         </div>
 
-        <div className="relative z-10 flex flex-col items-center text-center justify-center w-full">
-          {/* Giant SAFWAN Name Header with Staggered Scroll-Entrance matching stagger: 0.05 & start: top 80% */}
-          <div className="font-righteous lg:leading-[28rem] leading-[10rem] lg:text-[20rem] xl:text-[30rem] text-[8rem] flex flex-col text-center select-none w-full">
-            <h1 className="aziz-text font-righteous lg:-mb-[8rem] xl:-mb-[5rem] flex overflow-hidden justify-center leading-none">
-              {nameLetters.map((char, index) => (
-                <motion.span
-                  key={`char-${index}`}
-                  className="char inline-block"
-                  initial={{ y: "100%", opacity: 0 }}
-                  whileInView={{ y: "0%", opacity: 1 }}
-                  viewport={{ once: false, amount: 0.2 }}
-                  transition={{
-                    duration: 0.7,
-                    delay: index * 0.05,
-                    ease: [0.33, 1, 0.68, 1],
-                  }}
-                >
-                  {char}
-                </motion.span>
-              ))}
-            </h1>
+        <HalftoneWordmarkFooter wordmark="SAFWAN" />
 
-            {/* Structured Schema Data */}
-            <div style={{ display: "none" }}>
-              <span itemProp="name">Safwan Khan</span>
-              <span itemProp="givenName">Safwan</span>
-              <span itemProp="familyName">Khan</span>
-              <span itemProp="jobTitle">Full-Stack Engineer</span>
-              <span itemProp="jobTitle">Frontend Developer</span>
-              <a itemProp="url" href="https://linkedin.com/in/safwankhan">
-                LinkedIn
-              </a>
-              <a itemProp="url" href="https://github.com/Saf1khan">
-                GitHub
-              </a>
-            </div>
-          </div>
+        {/* Structured Schema Data */}
+        <div style={{ display: "none" }}>
+          <span itemProp="name">Safwan Khan</span>
+          <span itemProp="givenName">Safwan</span>
+          <span itemProp="familyName">Khan</span>
+          <span itemProp="jobTitle">Full-Stack Engineer</span>
+          <span itemProp="jobTitle">Frontend Developer</span>
+          <a itemProp="url" href="https://linkedin.com/in/safwankhan">
+            LinkedIn
+          </a>
+          <a itemProp="url" href="https://github.com/Saf1khan">
+            GitHub
+          </a>
         </div>
       </div>
     </footer>
