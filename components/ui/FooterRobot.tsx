@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-// Interactive 3D Robot Character with Global Mouse-Tracking Eyes & Head Rotation
 export default function FooterRobot() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -131,26 +130,6 @@ export default function FooterRobot() {
     robotGroup.add(eyeGlowPoint);
 
     let animationFrameId: number;
-    let mouseX = 0;
-    let mouseY = 0;
-    let targetHeadRotX = 0;
-    let targetHeadRotY = 0;
-    let targetEyeX = 0;
-    let targetEyeY = 0;
-
-    // Global events-target mouse tracking across the entire viewport
-    const handleMouseMove = (e: MouseEvent) => {
-      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
-      mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
-
-      // Head turns gently towards cursor
-      targetHeadRotY = mouseX * 0.45;
-      targetHeadRotX = -mouseY * 0.35;
-
-      // Eyes look intensely at the cursor on the visor
-      targetEyeX = mouseX * 0.35;
-      targetEyeY = mouseY * 0.25;
-    };
 
     const startTime = performance.now();
     let nextBlink = 3.0;
@@ -165,14 +144,6 @@ export default function FooterRobot() {
       const floatY = Math.sin(elapsedTime * 1.8) * 0.12;
       robotGroup.position.y = floatY;
       halo.rotation.z -= 0.006;
-
-      // Smooth cursor-tracking lerp for head rotation
-      robotGroup.rotation.x += (targetHeadRotX - robotGroup.rotation.x) * 0.06;
-      robotGroup.rotation.y += (targetHeadRotY - robotGroup.rotation.y) * 0.06;
-
-      // Smooth cursor-tracking lerp for eyes
-      eyesGroup.position.x += (targetEyeX - eyesGroup.position.x) * 0.08;
-      eyesGroup.position.y += (targetEyeY - eyesGroup.position.y) * 0.08;
 
       // Eye blinking mechanism
       if (elapsedTime > nextBlink && !isBlinking) {
@@ -199,9 +170,7 @@ export default function FooterRobot() {
 
     const visibility = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(animationFrameId);
-      window.removeEventListener("mousemove", handleMouseMove);
       if (entry.isIntersecting) {
-        window.addEventListener("mousemove", handleMouseMove, { passive: true });
         animate();
       }
     });
@@ -209,7 +178,6 @@ export default function FooterRobot() {
 
     return () => {
       visibility.disconnect();
-      window.removeEventListener("mousemove", handleMouseMove);
       cancelAnimationFrame(animationFrameId);
       headGeo.dispose();
       headMat.dispose();
@@ -227,7 +195,6 @@ export default function FooterRobot() {
 
   return (
     <canvas
-      id="cursor-viewer"
       ref={canvasRef}
       width={450}
       height={450}

@@ -278,7 +278,7 @@ export const Footer = () => {
 
         {/* Bottom Giant Heading Row + 3D Canvas */}
         <div className="relative z-10 flex flex-col items-center text-center justify-center w-full">
-          {/* Floating 3D Robot Character with Mouse-Tracking Eyes */}
+          {/* Floating 3D robot */}
           <FooterCanvasSphere />
 
           {/* Giant SAFWAN Name Header with Staggered Scroll-Entrance matching stagger: 0.05 & start: top 80% */}
