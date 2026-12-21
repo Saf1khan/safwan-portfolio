@@ -195,11 +195,11 @@ export const Navbar = () => {
           <a
             href="#contact"
             aria-label="Contact"
-            className="relative group hidden md:flex items-center justify-center cursor-pointer select-none"
+            className="relative group hidden md:flex items-center justify-center gap-2 cursor-pointer select-none"
             style={{ willChange: "transform", backfaceVisibility: "hidden" }}
           >
             {/* Pill Capsule */}
-            <div className="group relative inline-flex items-center justify-center gap-3 bg-thr font-medium rounded-full transition-all duration-300 hover:gap-4 overflow-hidden text-sm px-4 py-2.5 -mt-1 hover:!bg-white !bg-sec text-white hover:!text-black">
+            <div className="relative inline-flex h-10 items-center justify-center rounded-full bg-sec px-4 text-sm font-medium text-white overflow-hidden transition-colors duration-300 group-hover:text-black">
               <div className="absolute inset-0 bg-white !text-black transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
               <div className="relative z-10 overflow-hidden flex items-center">
                 <RollingText text="Contact" />
@@ -207,7 +207,7 @@ export const Navbar = () => {
             </div>
 
             {/* Circular Arrow Bead */}
-            <div className="hidden overflow-hidden md:flex w-10 h-10 bg-thr rounded-full items-center justify-center relative !bg-sec group-hover:!bg-white transition-colors duration-300">
+            <div className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-sec">
               <div className="absolute inset-0 delay-100 bg-white !text-black transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
               <svg
                 className="w-4 h-4 text-black absolute transition-all duration-300 translate-y-0 translate-x-0 opacity-100 group-hover:-translate-y-full group-hover:translate-x-full group-hover:opacity-0"
