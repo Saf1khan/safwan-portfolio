@@ -21,7 +21,7 @@ const secondaryBio =
     " "
   );
 
-const aboutLetters = "About Me".split("");
+
 
 export const HomeIntro = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -99,28 +99,7 @@ export const HomeIntro = () => {
               <div className="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
               <div className="relative z-10 overflow-hidden flex items-center h-6">
                 <div className="relative overflow-hidden inline-block cursor-pointer select-none">
-                  {/* Primary text sliding up */}
-                  <div className="flex transition-transform duration-300 group-hover:-translate-y-7">
-                    {aboutLetters.map((char, idx) => (
-                      <span
-                        key={idx}
-                        className="inline-block whitespace-pre font-bold text-sm tracking-wider uppercase"
-                      >
-                        {char}
-                      </span>
-                    ))}
-                  </div>
-                  {/* Secondary duplicate sliding in from below */}
-                  <div className="flex absolute top-0 left-0 transition-transform duration-300 translate-y-7 group-hover:translate-y-0">
-                    {aboutLetters.map((char, idx) => (
-                      <span
-                        key={idx}
-                        className="inline-block whitespace-pre font-bold text-sm tracking-wider uppercase"
-                      >
-                        {char}
-                      </span>
-                    ))}
-                  </div>
+                  <span className="rolling-label text-sm font-bold tracking-wider uppercase">About Me</span>
                 </div>
               </div>
             </div>

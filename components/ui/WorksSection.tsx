@@ -134,22 +134,7 @@ export const WorksSection = () => {
                 <div className="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
                 <div className="relative z-10 overflow-hidden flex items-center">
                   <div className="relative overflow-hidden inline-block cursor-pointer select-none h-6">
-                    {/* Primary Text */}
-                    <div className="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
-                      {"projects".split("").map((letter, i) => (
-                        <span key={i} className="inline-block whitespace-pre">
-                          {letter}
-                        </span>
-                      ))}
-                    </div>
-                    {/* Rolling Secondary Text */}
-                    <div className="block absolute top-0 left-0 transition-transform duration-300 ease-out translate-y-full group-hover:translate-y-0">
-                      {"projects".split("").map((letter, i) => (
-                        <span key={i} className="inline-block whitespace-pre">
-                          {letter}
-                        </span>
-                      ))}
-                    </div>
+                    <span className="rolling-label">projects</span>
                   </div>
                 </div>
               </div>

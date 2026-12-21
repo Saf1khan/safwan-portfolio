@@ -24,6 +24,19 @@
 }
 
 @layer components {
+  /* Roll a second copy into view without duplicating the label in the DOM. */
+  .rolling-label {
+    display: block;
+    text-shadow: 0 1lh currentColor;
+    transition: transform 300ms ease-out;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .group:hover .rolling-label {
+      transform: translateY(-100%);
+    }
+  }
+
   .reveal-word {
     display: inline-block;
     margin-right: 0.3em;

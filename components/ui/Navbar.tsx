@@ -4,38 +4,11 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
-// Rolling letters component for navigation items matching reference site
-const RollingText = ({ text }: { text: string }) => {
-  return (
-    <div
-      className="relative block overflow-hidden whitespace-nowrap cursor-pointer select-none group"
-      style={{ lineHeight: 0.9 }}
-    >
-      <div className="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
-        {text.split("").map((char, i) => (
-          <span
-            key={i}
-            className="inline-block whitespace-pre transition-transform duration-300 ease-out"
-            style={{ transitionDelay: `${i * 15}ms` }}
-          >
-            {char}
-          </span>
-        ))}
-      </div>
-      <div className="block absolute top-0 left-0 transition-transform duration-300 ease-out translate-y-full group-hover:translate-y-0">
-        {text.split("").map((char, i) => (
-          <span
-            key={i}
-            className="inline-block whitespace-pre transition-transform duration-300 ease-out"
-            style={{ transitionDelay: `${i * 15}ms` }}
-          >
-            {char}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-};
+const RollingText = ({ text }: { text: string }) => (
+  <span className="group block overflow-hidden whitespace-nowrap leading-[0.9] select-none">
+    <span className="rolling-label">{text}</span>
+  </span>
+);
 
 // Expandable floating burger drawer matching reference site
 const BurgerDrawer = ({
@@ -229,33 +202,7 @@ export const Navbar = () => {
             <div className="group relative inline-flex items-center justify-center gap-3 bg-thr font-medium rounded-full transition-all duration-300 hover:gap-4 overflow-hidden text-sm px-4 py-2.5 -mt-1 hover:!bg-white !bg-sec text-white hover:!text-black">
               <div className="absolute inset-0 bg-white !text-black transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
               <div className="relative z-10 overflow-hidden flex items-center">
-                <div
-                  className="relative overflow-hidden inline-block cursor-pointer select-none"
-                  style={{ lineHeight: 0.9 }}
-                >
-                  <div className="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
-                    {"Contact".split("").map((char, i) => (
-                      <span
-                        key={i}
-                        className="inline-block whitespace-pre transition-transform duration-300 ease-out"
-                        style={{ transitionDelay: `${i * 15}ms` }}
-                      >
-                        {char}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="block absolute top-0 left-0 transition-transform duration-300 ease-out translate-y-full group-hover:translate-y-0">
-                    {"Contact".split("").map((char, i) => (
-                      <span
-                        key={i}
-                        className="inline-block whitespace-pre transition-transform duration-300 ease-out"
-                        style={{ transitionDelay: `${i * 15}ms` }}
-                      >
-                        {char}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                <RollingText text="Contact" />
               </div>
             </div>
 

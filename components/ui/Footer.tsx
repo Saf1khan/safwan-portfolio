@@ -27,7 +27,6 @@ interface RollingLinkProps {
 }
 
 const RollingLink: React.FC<RollingLinkProps> = ({ href, text, isExternal = false }) => {
-  const [hovered, setHovered] = useState(false);
   const letters = text.split("");
   const Anchor = href.startsWith("/") ? Link : "a";
 
@@ -38,65 +37,26 @@ const RollingLink: React.FC<RollingLinkProps> = ({ href, text, isExternal = fals
         target={isExternal ? "_blank" : undefined}
         rel={isExternal ? "noopener noreferrer" : undefined}
         href={href}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        className="block min-h-6 cursor-pointer"
+        className="Footertext group block min-h-6 cursor-pointer overflow-hidden text-[0.95rem] text-gray-300 transition-colors hover:text-gray-400"
       >
-        <div
-          className="Footertext text-[0.95rem] cursor-pointer hover:text-gray-400 text-gray-300 transition-colors"
-          style={{ translate: "none", rotate: "none", scale: "none", transform: "translate(0px, 0px)" }}
-        >
-          <div className="relative overflow-hidden inline-block cursor-pointer select-none">
-            {/* Upper row of letters (resting at 0px, translates to -24px on hover) */}
-            <div className="block">
-              {letters.map((char, i) => (
-                <span
-                  key={`char-1-${i}`}
-                  className="inline-block whitespace-pre transition-transform duration-300 ease-out"
-                  style={{
-                    transform: hovered ? "translate(0px, -24px)" : "translate(0px, 0px)",
-                    transitionDelay: `${i * 18}ms`,
-                    translate: "none",
-                    rotate: "none",
-                    scale: "none",
-                  }}
-                >
-                  {char}
-                </span>
-              ))}
-            </div>
-
-            {/* Lower row of letters (resting at +24px, translates to 0px on hover) */}
-            <div className="block absolute top-0 left-0">
-              {letters.map((char, i) => (
-                <span
-                  key={`char-2-${i}`}
-                  className="inline-block whitespace-pre transition-transform duration-300 ease-out"
-                  style={{
-                    transform: hovered ? "translate(0px, 0px)" : "translate(0px, 24px)",
-                    transitionDelay: `${i * 18}ms`,
-                    translate: "none",
-                    rotate: "none",
-                    scale: "none",
-                  }}
-                >
-                  {char}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
+        {letters.map((char, i) => (
+          <span key={i} className="rolling-label inline-block whitespace-pre" style={{ transitionDelay: `${i * 18}ms` }}>
+            {char}
+          </span>
+        ))}
       </Anchor>
     </div>
   );
 };
 
-export const Footer = () => {
-  const footerRef = useRef<HTMLDivElement>(null);
+function LocalTime() {
+  const ref = useRef<HTMLSpanElement>(null);
+  const visible = useInView(ref, { margin: "600px 0px" });
   const [localTime, setLocalTime] = useState("--:-- UTC+5:30");
 
   // Real-time dynamic clock
   useEffect(() => {
+    if (!visible) return;
     const clock = new Intl.DateTimeFormat("en-US", {
       timeZone: "Asia/Kolkata",
       hour: "numeric",
@@ -112,7 +72,13 @@ export const Footer = () => {
 
     updateTime();
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [visible]);
+
+  return <span ref={ref}>{localTime}</span>;
+}
+
+export const Footer = () => {
+  const footerRef = useRef<HTMLDivElement>(null);
 
   // Top curve scroll-driven flattening physics (from scaleY: 0.5 to scaleY: 0 as footer enters view)
   const { scrollYProgress } = useScroll({
@@ -217,7 +183,7 @@ export const Footer = () => {
                       className="Footertext text-[0.95rem]"
                       style={{ translate: "none", rotate: "none", scale: "none", transform: "translate(0px, 0px)" }}
                     >
-                      {localTime}
+                      <LocalTime />
                     </p>
                   </div>
                 </div>
