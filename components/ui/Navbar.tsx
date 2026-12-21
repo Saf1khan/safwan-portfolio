@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
@@ -166,7 +168,9 @@ export const Navbar = () => {
       <div className="w-full justify-between items-center flex z-[60] p-4 md:p-8 pt-[1.5rem] md:pt-[2.5rem] font-cabinet select-none">
         {/* Logo */}
         <Link href="/">
-          <img
+          <Image
+            unoptimized
+            loading="eager"
             className="item h-[1.65rem] lg:h-[1.85rem] w-auto z-50 cursor-pointer object-contain transition-transform duration-200 hover:scale-105"
             src="/logo-160.webp"
             width={160}

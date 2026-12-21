@@ -8,7 +8,7 @@ export interface ProjectData {
   heroImage?: string;
   year: string;
   role?: string;
-  client: string;
+  projectType: string;
   liveUrl?: string;
   githubUrl?: string;
   overviewText: string;
@@ -20,442 +20,217 @@ export interface ProjectData {
   impact: string[];
 }
 
-export const defaultTechStack: string[] = [
-  "React 19",
-  "TypeScript",
-  "Vite",
-  "Fastify",
-  "tRPC",
-  "PostgreSQL",
-  "Drizzle ORM",
-  "Redis",
-  "BullMQ",
-  "Stripe API",
-  "OpenAI API",
-  "Tailwind CSS",
-  "ShadCN UI",
-  "Radix UI",
-  "TanStack Query",
-  "Jotai",
-  "Zod",
-  "PM2",
-  "Nginx",
-  "VPS Deployment",
-];
-
-export const defaultResponsibilities: string[] = [
-  "Architected a scalable monorepo setup with Fastify, tRPC, and React.",
-  "Developed type-safe backend APIs using Drizzle ORM with PostgreSQL.",
-  "Implemented AI-powered lead research using OpenAI API and BullMQ queues.",
-  "Built a real-time dashboard using WebSocket subscriptions and TanStack Query.",
-  "Integrated Stripe for subscription and payment automation with secure webhook handling.",
-  "Designed a responsive UI using Tailwind CSS, ShadCN UI, and Radix UI primitives.",
-  "Created modular and reusable frontend components with full TypeScript type safety.",
-  "Implemented JWT authentication, role-based access control, and secure token refresh flow.",
-  "Developed background job queues for automation workflows and email sending.",
-  "Configured Redis caching, session management, and graceful queue shutdown handling.",
-  "Led deployment and server configuration using VPS, PM2 process manager, and Nginx reverse proxy.",
-  "Collaborated with a small team of two developers using Git version control and code reviews.",
-];
-
-export const defaultImpact: string[] = [
-  "Reduced manual lead processing time by over 80% through background job automation.",
-  "Improved data consistency and scalability with fully type-safe end-to-end communication (tRPC).",
-  "Enabled real-time updates via WebSockets for live campaign tracking and job progress.",
-  "Delivered a production-ready SaaS infrastructure supporting multi-tenancy and subscriptions.",
-  "Enhanced performance and reliability through optimized server deployment and monitoring.",
-];
-
 export const projectsData: ProjectData[] = [
   {
-    slug: "vexlogic-ai-assistant",
-    title: "VexLogic AI Assistant",
-    subtitle: "AI for enterprise workflows",
-    description: "From raw data to answers",
-    category: "AI Assistant",
+    slug: "billguard",
+    title: "BillGuard",
+    subtitle: "Hospital bill review",
+    description: "Before discharge",
+    category: "Healthcare",
     image: "/projects/vexlogic-ai.jpg",
-    year: "2024",
-    role: "Full-Stack Development, UI/UX",
-    client: "VexLogic – Internal SaaS Platform",
-    liveUrl: "https://vexlogic.com",
-    overviewText:
-      "The assistant turns unstructured company data into conversational answers. It also automates routine tasks across enterprise workflows.",
-    skillTags: ["React 19", "TypeScript", "Fastify", "OpenAI API"],
-    techStack: [
-      "React 19",
-      "TypeScript",
+    year: "2026",
+    projectType: "Billing audit tool",
+    liveUrl: "https://billguard-lemon.vercel.app",
+    overviewText: "BillGuard helps patients review hospital bills before discharge. It groups charges by payment status and flags items that may need clarification.",
+    skillTags: [
       "Next.js",
-      "Node.js",
-      "Fastify",
-      "OpenAI API",
-      "LangChain",
-      "Pinecone Vector DB",
+      "TypeScript",
+      "React",
+      "Gemini API"
+    ],
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Gemini API"
+    ],
+    roleTitle: "Full-stack developer",
+    responsibilities: [
+      "Built a document extraction flow for hospital bills.",
+      "Separated the billing calculations from AI extraction with a TypeScript rules engine.",
+      "Designed an itemized breakdown of flagged charges."
+    ],
+    impact: [
+      "Patients can trace a flagged amount back to a specific item.",
+      "A sample case lets visitors explore the audit without uploading documents."
+    ]
+  },
+  {
+    slug: "gridpulse-uk",
+    title: "GridPulse UK",
+    subtitle: "Power procurement",
+    description: "Forecasts and risk",
+    category: "Energy Analytics",
+    image: "/projects/vexlogic-business.jpg",
+    year: "2026",
+    projectType: "Energy analytics dashboard",
+    liveUrl: "https://kjhwr-delta.vercel.app",
+    overviewText: "GridPulse UK compares wind forecasts with actual generation in Great Britain. The dashboard shows how forecast errors can affect day-ahead electricity purchases.",
+    skillTags: [
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    techStack: [
+      "FastAPI",
+      "React",
+      "TypeScript",
       "Tailwind CSS",
-      "Framer Motion",
-      "tRPC",
+      "Python"
+    ],
+    roleTitle: "Full-stack developer",
+    responsibilities: [
+      "Connected forecast and generation data to the dashboard.",
+      "Built controls for comparing weeks and forecast cutoffs.",
+      "Developed the procurement simulator."
+    ],
+    impact: [
+      "Users can compare forecast accuracy across time periods.",
+      "The simulator helps users explore different purchasing scenarios."
+    ]
+  },
+  {
+    slug: "firewall-logs-reader",
+    title: "Firewall Logs Reader",
+    subtitle: "Network activity",
+    description: "From logs to events",
+    category: "Security",
+    image: "/projects/comra.jpg",
+    year: "2026",
+    projectType: "Log analysis platform",
+    overviewText: "Firewall Logs Reader turns raw firewall logs into structured records. The web interface brings parsed events together for review.",
+    skillTags: [
+      "FastAPI",
+      "React",
+      "TypeScript",
+      "PostgreSQL"
+    ],
+    techStack: [
+      "FastAPI",
+      "React",
+      "TypeScript",
       "PostgreSQL",
+      "Python",
+      "SQLAlchemy",
       "Redis",
       "Docker",
+      "Vite"
     ],
-    roleTitle: "Lead Full-Stack Developer",
+    roleTitle: "Full-stack developer",
     responsibilities: [
-      "Architected conversational streaming pipeline utilizing OpenAI SDK with SSE endpoints.",
-      "Engineered vector retrieval augmented generation (RAG) system with hybrid semantic ranking.",
-      "Created sleek responsive chat interface with animated markdown syntax and code execution sandboxes.",
-      "Optimized latency and token usage through intelligent prompt caching and redis semantic caching.",
+      "Built the log ingestion and parsing pipeline.",
+      "Connected FastAPI to PostgreSQL and Redis.",
+      "Developed the React interface and configured Docker Compose."
     ],
     impact: [
-      "Decreased tier-1 customer support tickets by 64% within the first month of deployment.",
-      "Maintained sub-300ms time to first token streaming response for seamless user experience.",
-      "Supported over 50,000 daily active queries across multi-tenant enterprise organizations.",
-    ],
+      "Structured records make individual events easier to inspect.",
+      "Docker Compose starts the application and its supporting services together."
+    ]
   },
   {
-    slug: "vexlogic-business-expander",
-    title: "VexLogic Business Expander",
-    subtitle: "Lead generation",
-    description: "From research to outreach",
-    category: "Business",
-    image: "/projects/vexlogic-business.jpg",
-    year: "2024",
-    role: "Full-Stack Development, UI/UX",
-    client: "VexLogic – Internal SaaS Platform",
-    liveUrl: "https://vexlogic.com",
-    overviewText:
-      "Teams can find leads, research prospects with AI, and run email campaigns in one place. Each workspace manages its own contacts, subscriptions, and payments.",
-    skillTags: ["React 19", "TypeScript", "Vite", "Fastify"],
-    techStack: defaultTechStack,
-    roleTitle: "Full-Stack Developer (Frontend & Backend)",
-    responsibilities: defaultResponsibilities,
-    impact: defaultImpact,
-  },
-  {
-    slug: "techivation",
-    title: "Techivation",
-    subtitle: "Interactive audio plugins",
-    description: "Studio controls in 3D",
-    category: "3D Visualisation",
-    image: "/project/techivation/cover",
-    year: "2024",
-    role: "3D Visualisation, Frontend",
-    client: "Techivation Audio Studio",
-    liveUrl: "https://techivation.com",
-    overviewText:
-      "An interactive 3D experience lets visitors explore audio plugins in the browser. The controls mirror studio hardware and respond to changes in real time.",
-    skillTags: ["Three.js", "WebGL", "React", "TypeScript"],
-    techStack: [
-      "Three.js",
-      "React Three Fiber",
-      "WebGL",
-      "GLSL Shaders",
-      "TypeScript",
-      "Next.js",
-      "Tailwind CSS",
-      "Framer Motion",
-      "Web Audio API",
-      "Vite",
-    ],
-    roleTitle: "Creative Technologist & Frontend Engineer",
-    responsibilities: [
-      "Authored custom WebGL GLSL fragment shaders for photorealistic hardware reflection and brushed metal finishes.",
-      "Engineered 60fps real-time frequency visualizer connected directly to the Web Audio API context.",
-      "Developed high-performance camera path animations and orbit controls with seamless scroll binding.",
-    ],
-    impact: [
-      "Boosted web plugin trial conversions by 45% through interactive in-browser audio previews.",
-      "Achieved constant 60 FPS performance on both desktop and high-end mobile devices.",
-    ],
-  },
-  {
-    slug: "comra",
-    title: "Comra",
-    subtitle: "Interactive 3D design",
-    description: "Lighting, motion, and detail",
-    category: "3D Visualisation",
-    image: "/projects/comra.jpg",
-    year: "2024",
-    role: "3D Design, Interactive Web",
-    client: "Comra Studios",
-    liveUrl: "https://comra.com",
-    overviewText:
-      "A collection of 3D scenes for fashion and architecture. Visitors can explore the models through changes in lighting and cinematic transitions.",
-    skillTags: ["Three.js", "R3F", "TypeScript", "Tailwind CSS"],
-    techStack: [
-      "React",
-      "TypeScript",
-      "Three.js",
-      "React Three Fiber",
-      "Drei",
-      "Tailwind CSS",
-      "Framer Motion",
-      "PostProcessing",
-      "Vite",
-    ],
-    roleTitle: "3D Web Developer & UI Designer",
-    responsibilities: [
-      "Modeled and optimized 3D digital assets in Blender, achieving minimal file weights through Draco compression.",
-      "Implemented realistic post-processing effects including bloom, depth of field, and ambient occlusion.",
-      "Created smooth page transitions synchronized with WebGL canvas scene state changes.",
-    ],
-    impact: [
-      "Featured across multiple web design showcases for outstanding spatial navigation and typography.",
-      "Reduced model loading payload by 72% via progressive mesh streaming.",
-    ],
-  },
-  {
-    slug: "comra-dashboard",
-    title: "Comra Dashboard",
-    subtitle: "Design asset analytics",
-    description: "Live reports in 3D",
-    category: "3D Visualisation",
-    image: "/project/comra-dashboard/cover",
-    year: "2024",
-    role: "Dashboard Architecture, UI/UX",
-    client: "Comra Enterprise",
-    liveUrl: "https://comra.com/dashboard",
-    overviewText:
-      "A shared dashboard helps design teams track their assets, collaborate, and explore live data through interactive 3D reports.",
-    skillTags: ["React 19", "TypeScript", "tRPC", "TanStack Query"],
-    techStack: [
-      "React 19",
-      "TypeScript",
-      "tRPC",
-      "Fastify",
-      "PostgreSQL",
-      "Drizzle ORM",
-      "Redis",
-      "TanStack Query",
-      "Tailwind CSS",
-      "Recharts",
-      "Zod",
-    ],
-    roleTitle: "Lead Frontend Architect",
-    responsibilities: [
-      "Architected low-latency metric charts handling over 10,000 datapoints with zero UI jank.",
-      "Designed role-based access control and workspace switching for multi-brand studio accounts.",
-      "Implemented real-time asset status synchronization using WebSocket channels.",
-    ],
-    impact: [
-      "Streamlined asset review turnaround from 3 days to under 4 hours.",
-      "Standardized design system across 14 enterprise studio subsidiaries.",
-    ],
-  },
-  {
-    slug: "siradatia-cv-builder",
-    title: "SiraDatia CV Builder",
-    subtitle: "Resume builder",
-    description: "From draft to PDF",
-    category: "CV Builder",
-    image: "/project/siradatia-cv-builder/cover",
-    year: "2024",
-    role: "Full-Stack Web Application",
-    client: "SiraDatia Talent Network",
-    liveUrl: "https://siradatia.com",
-    overviewText:
-      "Applicants can refine a resume with AI, preview the typography as they type, and export a PDF formatted for applicant tracking systems.",
-    skillTags: ["Next.js", "TypeScript", "Tailwind CSS", "PDFKit"],
-    techStack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Node.js",
-      "Puppeteer",
-      "PostgreSQL",
-      "Prisma",
-      "OpenAI API",
-      "Stripe",
-    ],
-    roleTitle: "Full-Stack Engineer",
-    responsibilities: [
-      "Built instant dynamic WYSIWYG resume preview with customizable typographical scales.",
-      "Engineered automated PDF generation microservice using headless browser rendering.",
-      "Implemented AI bullet-point enhancer fine-tuned on modern job description criteria.",
-    ],
-    impact: [
-      "Over 120,000 resumes exported with a 99.4% ATS parser compliance rating.",
-      "Integrated secure subscription payments via Stripe with recurring tiers.",
-    ],
-  },
-  {
-    slug: "reservado",
-    title: "Reservado – Airbnb Clone",
-    subtitle: "Property booking",
-    description: "From map to reservation",
-    category: "Property Booking",
-    image: "/project/reservado/cover",
-    year: "2023",
-    role: "Full-Stack Development",
-    client: "Reservado Hospitality",
-    liveUrl: "https://reservado.app",
-    overviewText:
-      "Guests can search for stays on a map, check availability, and message hosts before booking. The reservation calendar updates in real time.",
-    skillTags: ["React", "TypeScript", "Next.js", "PostgreSQL"],
-    techStack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Mapbox GL",
-      "Tailwind CSS",
-      "Prisma",
-      "PostgreSQL",
-      "NextAuth",
-      "Cloudinary",
-      "Stripe",
-    ],
-    roleTitle: "Full-Stack Developer",
-    responsibilities: [
-      "Built geospatial map search with bounding-box coordinate queries and cluster markers.",
-      "Developed end-to-end reservation calendar handling blackout dates and price surge calculations.",
-      "Integrated image upload pipeline with progressive blurring and responsive picture sets.",
-    ],
-    impact: [
-      "Engineered high availability database schema with zero overbooking anomalies.",
-      "Optimized Lighthouse performance metrics to 95+ across mobile and desktop devices.",
-    ],
-  },
-  {
-    slug: "superhost",
-    title: "Superhost",
-    subtitle: "Rental management",
-    description: "One calendar across channels",
-    category: "Property Booking",
+    slug: "ppro",
+    title: "PPRO",
+    subtitle: "Mobile onboarding",
+    description: "From sign-up to sign-in",
+    category: "Mobile App",
     image: "/projects/superhost.jpg",
-    year: "2024",
-    role: "Product Design, Engineering",
-    client: "Superhost Vacation Rentals",
-    liveUrl: "https://superhost.io",
-    overviewText:
-      "Property managers can sync bookings across channels, schedule guest messages, and adjust nightly rates with dynamic pricing.",
-    skillTags: ["React 19", "Fastify", "Redis", "BullMQ"],
-    techStack: [
-      "React 19",
-      "TypeScript",
-      "Fastify",
-      "Redis",
-      "BullMQ",
-      "PostgreSQL",
-      "Drizzle ORM",
-      "Tailwind CSS",
-      "Radix UI",
-      "Stripe",
+    year: "2026",
+    projectType: "Android application",
+    overviewText: "PPRO pairs an Android app with a FastAPI backend. The onboarding flow connects registration, one-time code verification and authenticated access.",
+    skillTags: [
+      "Expo",
+      "FastAPI",
+      "Python",
+      "JWT"
     ],
-    roleTitle: "Full-Stack Software Engineer",
+    techStack: [
+      "Expo",
+      "FastAPI",
+      "Python",
+      "JWT",
+      "Argon2id"
+    ],
+    roleTitle: "Full-stack developer",
     responsibilities: [
-      "Developed iCal two-way synchronization engine preventing double bookings across Airbnb, VRBO, and direct bookings.",
-      "Created automated SMS and email dispatch system triggered by guest check-in/out milestones.",
-      "Designed clean executive dashboard with occupancy rates and revenue forecasting.",
+      "Built mobile onboarding screens with Expo.",
+      "Implemented six-digit verification codes and Argon2id password hashing.",
+      "Connected authenticated requests to the API using JWTs."
     ],
     impact: [
-      "Automated over 90% of guest communication workflows for property managers.",
-      "Processed over $1.2M in annual booking volume through the platform.",
-    ],
+      "Users can register and verify their accounts in one mobile flow.",
+      "The backend checks authentication before granting access."
+    ]
   },
   {
-    slug: "fintechracy",
-    title: "Fintechracy",
-    subtitle: "Personal finance",
-    description: "Saving and investing",
-    category: "Fintech",
-    image: "/project/fintechracy/cover",
-    year: "2024",
-    role: "Fintech Application",
-    client: "Fintechracy Capital",
-    liveUrl: "https://fintechracy.com",
-    overviewText:
-      "A mobile web app brings bank accounts and investments into one view. It helps users rebalance portfolios and practice financial skills through interactive lessons.",
-    skillTags: ["Next.js", "TypeScript", "Plaid API", "Chart.js"],
-    techStack: [
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Plaid API",
-      "Stripe Financial Connections",
-      "PostgreSQL",
-      "Prisma",
-      "Chart.js",
-      "Zod",
-    ],
-    roleTitle: "Lead Full-Stack Developer",
-    responsibilities: [
-      "Integrated Plaid bank link with AES-256 encrypted credential storage and webhook sync.",
-      "Designed interactive net worth tracking charts and budget categorizers.",
-      "Implemented strict security policies including MFA, CSP headers, and rate limiting.",
-    ],
-    impact: [
-      "Maintained 100% security audit compliance with zero credential exposure incidents.",
-      "Achieved an average daily engagement time of 8.4 minutes per active user.",
-    ],
-  },
-  {
-    slug: "ftr-client",
-    title: "FTR-Client",
-    subtitle: "Client portal",
-    description: "Approvals and payments",
-    category: "Web Development",
-    image: "/project/ftr-client/cover",
-    year: "2024",
-    role: "Client Portal, Frontend",
-    client: "FTR Global Solutions",
-    liveUrl: "https://ftr-client.com",
-    overviewText:
-      "Clients can exchange documents securely, approve project milestones, pay invoices, and message project leads from one portal.",
-    skillTags: ["React", "TypeScript", "Tailwind CSS", "Fastify"],
-    techStack: [
-      "React",
-      "TypeScript",
-      "Fastify",
-      "PostgreSQL",
-      "Amazon S3",
-      "Tailwind CSS",
-      "TanStack Query",
-      "JWT Auth",
-    ],
-    roleTitle: "Senior Frontend Developer",
-    responsibilities: [
-      "Built multi-part chunked file uploader to S3 presigned URLs supporting up to 5GB documents.",
-      "Implemented role-based permissions matrix for external clients vs internal auditors.",
-      "Created audit trail logging every user interaction for compliance reporting.",
-    ],
-    impact: [
-      "Eliminated email-based document exchange, drastically reducing data handling errors.",
-      "Reduced client onboarding friction by 60%.",
-    ],
-  },
-  {
-    slug: "vexlogic-ai-assistant-website",
-    title: "VexLogic AI Assistant Website",
-    subtitle: "Product website",
-    description: "An interactive introduction",
+    slug: "rocket-ai",
+    title: "Rocket AI",
+    subtitle: "Interview practice",
+    description: "Resume-based sessions",
     category: "AI Assistant",
-    image: "/project/vexlogic-ai-assistant-website/cover",
-    year: "2024",
-    role: "Landing Page, Interactive 3D",
-    client: "VexLogic Media",
-    liveUrl: "https://vexlogic.com",
-    overviewText:
-      "A 3D robot introduces the VexLogic AI Assistant. Visitors can explore individual features through interactive demonstrations and animated transitions.",
-    skillTags: ["React 19", "Three.js", "Tailwind CSS", "Framer Motion"],
-    techStack: [
-      "React 19",
-      "TypeScript",
-      "Three.js",
-      "React Three Fiber",
-      "Tailwind CSS",
-      "Framer Motion",
+    image: "/project/rocket-ai/cover",
+    year: "2026",
+    projectType: "AI web application",
+    overviewText: "Rocket AI brings resume details, voice setup and interview practice into one workspace. Users can prepare mock sessions and review their session history.",
+    skillTags: [
       "Next.js",
+      "React",
+      "Gemini API",
+      "Framer Motion"
     ],
-    roleTitle: "Lead Creative Developer",
+    techStack: [
+      "Next.js",
+      "React",
+      "Gemini API",
+      "Framer Motion"
+    ],
+    roleTitle: "Full-stack developer",
     responsibilities: [
-      "Constructed 3D product interactive canvas responding smoothly to cursor position.",
-      "Engineered scroll-linked timeline explaining platform architecture and neural model capabilities.",
-      "Optimized assets achieving 98 mobile performance score on Google PageSpeed Insights.",
+      "Built resume input for PDFs and pasted text.",
+      "Added voice recording to session setup.",
+      "Created filters for active and past sessions."
     ],
     impact: [
-      "Delivered a 210% increase in early-access beta signups within 2 weeks of launch.",
-      "Selected as site of the day on multiple design inspiration boards.",
-    ],
+      "Users can tailor practice sessions to their own projects.",
+      "Session filters help users find previous calls."
+    ]
   },
+  {
+    slug: "humanly-os",
+    title: "Humanly OS",
+    subtitle: "Workforce housing",
+    description: "An interactive platform tour",
+    category: "Web Design",
+    image: "/project/humanly-os/cover",
+    year: "2026",
+    projectType: "Interactive website",
+    overviewText: "The Humanly OS website introduces a workforce housing platform. Visitors can explore the development model, learn about the team and request investor information.",
+    skillTags: [
+      "Next.js",
+      "React",
+      "GSAP",
+      "Framer Motion"
+    ],
+    techStack: [
+      "Next.js",
+      "React",
+      "GSAP",
+      "Framer Motion",
+      "Lenis",
+      "React Hook Form",
+      "Zod"
+    ],
+    roleTitle: "Frontend developer",
+    responsibilities: [
+      "Developed the platform, community and investor sections.",
+      "Built animated transitions between sections.",
+      "Added a form for requesting investor materials."
+    ],
+    impact: [
+      "Visitors can follow the housing model from land acquisition to resident services.",
+      "Investors can request access to the data room directly."
+    ]
+  }
 ];
 
 export function getProjectBySlug(slug: string) {

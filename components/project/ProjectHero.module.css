@@ -1,0 +1,17 @@
+.word {
+  display: inline-block;
+  margin-bottom: 0.2rem;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word {
+    animation: reveal 450ms cubic-bezier(0.33, 1, 0.68, 1) backwards;
+  }
+}
+
+@keyframes reveal {
+  from {
+    transform: perspective(1000px) translateY(12%) rotateX(-12deg);
+  }
+}

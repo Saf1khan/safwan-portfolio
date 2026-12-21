@@ -1,55 +1,33 @@
 "use client";
 
 import React from "react";
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import type { ProjectData } from "@/lib/projects-data";
 
 interface ProjectHeroProps {
   project: ProjectData;
 }
 
-const containerVariants: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.06,
-      delayChildren: 0.1,
-    },
-  },
-};
+import styles from "./ProjectHero.module.css";
 
-const sideContainerVariants: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.04,
-      delayChildren: 0.25,
-    },
-  },
-};
-
-const wordAnimation: Variants = {
-  hidden: {
-    y: "100%",
-    rotateX: -20,
-    opacity: 0,
-  },
-  visible: {
-    y: 0,
-    rotateX: 0,
-    opacity: 1,
-    transition: {
-      duration: 0.75,
-      ease: [0.33, 1, 0.68, 1],
-    },
-  },
-};
+function HeroWords({ text }: { text: string }) {
+  return (
+    <span className="inline-block">
+      {text.split(" ").map((word, i) => (
+        <span key={i} className="inline-block overflow-hidden mr-[0.3em] leading-none">
+          <span
+            className={styles.word}
+            style={{ animationDelay: i * 35 + "ms" }}
+          >
+            {word}
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+}
 
 export default function ProjectHero({ project }: ProjectHeroProps) {
-  const titleWords = project.title.split(" ");
-  const subtitleWords = project.subtitle.split(" ");
-  const descriptionWords = project.description.split(" ");
-
   return (
     <div className="pt-8 sm:pt-10 md:pt-20 pb-6 sm:pb-8 text-black select-none">
       <div className="max-w-8xl mx-auto px-4 sm:px-[1rem] lg:px-[2rem]">
@@ -58,101 +36,18 @@ export default function ProjectHero({ project }: ProjectHeroProps) {
           {/* Left Column: Project Title */}
           <div className="min-w-0 w-full lg:w-auto">
             <h1 aria-label={project.title} className="project-title font-cabinetGrotesk text-[2rem] sm:text-[2.5rem] md:text-[3.5rem] lg:text-[clamp(3rem,5.4vw,5rem)] font-bold leading-[1.1] sm:leading-tight lg:leading-none">
-              <motion.span
-                style={{ perspective: "1000px" }}
-                initial="hidden"
-                animate="visible"
-                variants={containerVariants}
-                className="inline-block"
-              >
-                {titleWords.map((word, i) => (
-                  <span
-                    key={i}
-                    className="inline-block overflow-hidden mr-[0.3em]"
-                    style={{
-                      lineHeight: 1,
-                      clipPath: "polygon(0px 0%, 100% 0%, 100% 100%, 0% 100%)",
-                    }}
-                  >
-                    <motion.span
-                      variants={wordAnimation}
-                      className="inline-block mb-[0.2rem]"
-                      style={{
-                        transformOrigin: "center bottom",
-                        transformStyle: "preserve-3d",
-                      }}
-                    >
-                      {word}
-                    </motion.span>
-                  </span>
-                ))}
-              </motion.span>
+              <HeroWords text={project.title} />
             </h1>
           </div>
 
           {/* Right Column: Subtitle & Italic Description */}
           <div className="lg:shrink-0 lg:pt-8 lg:space-y-2 space-y-0 text-start lg:text-end w-full lg:w-auto">
             <h2 className="project-subtitle font-cabinetGrotesk text-sm sm:text-base md:text-xl lg:text-2xl font-normal">
-              <motion.span
-                style={{ perspective: "1000px" }}
-                initial="hidden"
-                animate="visible"
-                variants={sideContainerVariants}
-                className="inline-block"
-              >
-                {subtitleWords.map((word, i) => (
-                  <span
-                    key={i}
-                    className="inline-block overflow-hidden mr-[0.3em]"
-                    style={{
-                      lineHeight: 1,
-                      clipPath: "polygon(0px 0%, 100% 0%, 100% 100%, 0% 100%)",
-                    }}
-                  >
-                    <motion.span
-                      variants={wordAnimation}
-                      className="inline-block mb-[0.2rem]"
-                      style={{
-                        transformOrigin: "center bottom",
-                        transformStyle: "preserve-3d",
-                      }}
-                    >
-                      {word}
-                    </motion.span>
-                  </span>
-                ))}
-              </motion.span>
+              <HeroWords text={project.subtitle} />
             </h2>
 
             <div className="project-description font-cabinetGrotesk text-sm sm:text-base md:text-xl lg:text-2xl italic">
-              <motion.div
-                style={{ perspective: "1000px" }}
-                initial="hidden"
-                animate="visible"
-                variants={sideContainerVariants}
-              >
-                {descriptionWords.map((word, i) => (
-                  <span
-                    key={i}
-                    className="inline-block overflow-hidden mr-[0.3em]"
-                    style={{
-                      lineHeight: 1,
-                      clipPath: "polygon(0px 0%, 100% 0%, 100% 100%, 0% 100%)",
-                    }}
-                  >
-                    <motion.span
-                      variants={wordAnimation}
-                      className="inline-block mb-[0.2rem]"
-                      style={{
-                        transformOrigin: "center bottom",
-                        transformStyle: "preserve-3d",
-                      }}
-                    >
-                      {word}
-                    </motion.span>
-                  </span>
-                ))}
-              </motion.div>
+              <HeroWords text={project.description} />
             </div>
           </div>
         </div>

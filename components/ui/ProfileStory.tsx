@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { WordReveal, Words } from "./WordReveal";
 
 import React, { useRef, useState, useLayoutEffect } from "react";
@@ -368,14 +370,7 @@ export const ProfileStory = () => {
                     <div key={loopKey} className="flex items-center gap-10 whitespace-nowrap">
                       {/* Block 1 */}
                       <div className="flex items-center gap-8 md:gap-12">
-                        <img
-                          alt="green flower"
-                          loading="lazy"
-                          width={900}
-                          height={900}
-                          className="h-16 w-16 lg:h-[8rem] lg:w-[8rem] shrink-0 object-contain"
-                          src="/green-flower.svg"
-                        />
+                        <span aria-hidden="true" className="h-16 w-16 lg:h-[8rem] lg:w-[8rem] shrink-0 bg-[url('/green-flower.svg')] bg-contain bg-center bg-no-repeat" />
                         <span className="tracking-tight uppercase">FULL-STACK DEVELOPER</span>
                         <span className="tracking-tight uppercase">UI &amp; UX DESIGNER.</span>
                         <motion.div
@@ -388,14 +383,7 @@ export const ProfileStory = () => {
 
                       {/* Block 2 */}
                       <div className="flex items-center gap-8 md:gap-12">
-                        <img
-                          alt="green flower"
-                          loading="lazy"
-                          width={900}
-                          height={900}
-                          className="h-16 w-16 lg:h-[8rem] lg:w-[8rem] shrink-0 object-contain"
-                          src="/green-flower.svg"
-                        />
+                        <span aria-hidden="true" className="h-16 w-16 lg:h-[8rem] lg:w-[8rem] shrink-0 bg-[url('/green-flower.svg')] bg-contain bg-center bg-no-repeat" />
                         <span className="tracking-tight uppercase">FULL-STACK DEVELOPER</span>
                         <span className="tracking-tight uppercase">UI &amp; UX DESIGNER.</span>
                         <motion.div
@@ -404,14 +392,7 @@ export const ProfileStory = () => {
                         >
                           <Layer2Starburst className="h-16 w-16 lg:h-20 lg:w-20 text-sec" />
                         </motion.div>
-                        <img
-                          alt="green flower"
-                          loading="lazy"
-                          width={900}
-                          height={900}
-                          className="h-16 w-16 lg:h-[8rem] lg:w-[8rem] shrink-0 object-contain"
-                          src="/green-flower.svg"
-                        />
+                        <span aria-hidden="true" className="h-16 w-16 lg:h-[8rem] lg:w-[8rem] shrink-0 bg-[url('/green-flower.svg')] bg-contain bg-center bg-no-repeat" />
                       </div>
 
                       {/* Block 3 */}
@@ -419,14 +400,7 @@ export const ProfileStory = () => {
                         <span className="tracking-tight uppercase">
                           FULL-STACK DEVELOPER UI &amp; UX DESIGNER.
                         </span>
-                        <img
-                          alt="green flower"
-                          loading="lazy"
-                          width={900}
-                          height={900}
-                          className="h-16 w-16 lg:h-[8rem] lg:w-[8rem] shrink-0 object-contain"
-                          src="/green-flower.svg"
-                        />
+                        <span aria-hidden="true" className="h-16 w-16 lg:h-[8rem] lg:w-[8rem] shrink-0 bg-[url('/green-flower.svg')] bg-contain bg-center bg-no-repeat" />
                       </div>
                     </div>
                   ))}
@@ -447,16 +421,17 @@ export const ProfileStory = () => {
                 scale: photoScale,
               }}
             >
-              <img
-                alt="Safwan Khan"
-                loading="lazy"
-                width={1024}
-                height={1024}
-                className="object-cover grayscale hover:grayscale-0 transition-[filter] duration-700 h-[50vh] lg:h-[100vh] w-full"
-                src="/image_6103ab-1024.webp"
-                srcSet="/image_6103ab-617.webp 617w, /image_6103ab-1024.webp 1024w"
-                sizes="auto, 100vw"
-              />
+              <picture>
+                <source media="(max-width: 480px)" srcSet="/image_6103ab-617.webp" />
+                <Image
+                  alt="Safwan Khan"
+                  unoptimized
+                  width={1024}
+                  height={1024}
+                  className="object-cover grayscale hover:grayscale-0 transition-[filter] duration-700 h-[50vh] lg:h-[100vh] w-full"
+                  src="/image_6103ab-1024.webp"
+                />
+              </picture>
             </motion.div>
           </div>
 

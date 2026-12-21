@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import React, { useState, useRef } from "react";
 import { useVisibleFrame } from "../ui/useVisibleFrame";
 import Link from "next/link";
@@ -290,7 +292,7 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
 
   const otherProjects = projectsData.filter((p) => p.slug !== project.slug);
 
-  const { overviewText, client, skillTags, techStack, roleTitle, responsibilities, impact } = project;
+  const { overviewText, projectType, skillTags, techStack, roleTitle, responsibilities, impact } = project;
 
   return (
     <div
@@ -332,14 +334,14 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
             )}
           </div>
 
-          {/* Right Column: Client & Skills Tags */}
+          {/* Right Column: Project Type & Skills Tags */}
           <div className="flex min-w-0 flex-col gap-5">
             <div className="space-y-2">
               <h3 className="project-client text-sm sm:text-base md:text-lg font-semibold font-cabinetGrotesk">
-                Client
+                Project Type
               </h3>
               <div className="project-client-name text-sm sm:text-base md:text-lg">
-                <WordReveal text={client} />
+                <WordReveal text={projectType} />
               </div>
             </div>
             <div className="flex flex-wrap gap-2 md:gap-3">
@@ -394,15 +396,15 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
         )}
       </section>
 
-      {/* 6. My Role Section (Light Mode with black text matching Screenshot 2) */}
-      <div className="my-role-section mt-12 sm:mt-16 md:mt-24 max-w-8xl mx-auto px-4 sm:px-[1rem] lg:px-[2rem] text-black">
+      {/* 6. My Role Section */}
+      <div className="my-role-section mt-12 sm:mt-16 md:mt-24 max-w-8xl mx-auto px-4 sm:px-[1rem] lg:px-[2rem]">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-3 items-start">
           <div className="lg:sticky lg:top-32">
-            <h2 className="project-my-role font-cabinetGrotesk text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight text-black">
+            <h2 className="project-my-role font-cabinetGrotesk text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
               <WordReveal text="My Role" />
             </h2>
             <div
-              className="project-my-role-description text-sm sm:text-base md:text-lg text-gray-600 mt-3 leading-relaxed role-subtitle"
+              className="project-my-role-description text-sm sm:text-base md:text-lg mt-3 leading-relaxed role-subtitle"
             >
               <WordReveal text="My contributions and responsibilities in this project" />
             </div>
@@ -410,20 +412,20 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
 
           <div className="space-y-6 sm:space-y-8">
             <div className="space-y-3 sm:space-y-4">
-              <div className="project-my-role-description font-cabinetGrotesk text-sm sm:text-base md:text-lg leading-relaxed text-black font-semibold">
+              <div className="project-my-role-description font-cabinetGrotesk text-sm sm:text-base md:text-lg leading-relaxed font-semibold">
                 <WordReveal text={roleTitle} />
               </div>
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-cabinetGrotesk text-base sm:text-lg md:text-xl font-semibold text-black">
+              <h3 className="font-cabinetGrotesk text-base sm:text-lg md:text-xl font-semibold">
                 Key Responsibilities
               </h3>
               <div className="space-y-2 sm:space-y-3">
                 {responsibilities.map((item, idx) => (
                   <div
                     key={idx}
-                    className="font-cabinetGrotesk text-xs sm:text-sm md:text-base leading-relaxed text-gray-800"
+                    className="font-cabinetGrotesk text-xs sm:text-sm md:text-base leading-relaxed"
                   >
                     • {item}
                   </div>
@@ -432,14 +434,14 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
             </div>
 
             <div className="space-y-4">
-              <h3 className="font-cabinetGrotesk text-base sm:text-lg md:text-xl font-semibold text-black">
+              <h3 className="font-cabinetGrotesk text-base sm:text-lg md:text-xl font-semibold">
                 Project Impact
               </h3>
               <div className="space-y-1">
                 {impact.map((item, idx) => (
                   <div
                     key={idx}
-                    className="font-cabinetGrotesk text-xs sm:text-sm md:text-base leading-relaxed text-gray-800"
+                    className="font-cabinetGrotesk text-xs sm:text-sm md:text-base leading-relaxed"
                   >
                     • {item}
                   </div>
@@ -526,22 +528,17 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
                     <Link
                       href={`/project/${p.slug}`}
                       aria-label={p.title}
-                      className="block relative overflow-hidden aspect-[4/3] cursor-pointer rounded-lg"
+                      className="block relative overflow-hidden aspect-video cursor-pointer rounded-lg"
                     >
-                      <img
-                        alt={p.title}
+                      <Image
+                        alt=""
+                        fill
+                        sizes="(min-width: 768px) 1px, calc(100vw - 2rem)"
                         loading="lazy"
                         decoding="async"
                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         src={p.image}
-                        style={{
-                          position: "absolute",
-                          height: "100%",
-                          width: "100%",
-                          inset: "0px",
-                          color: "transparent",
-                          transform: "scale(1)",
-                        }}
+                        style={{ transform: "scale(1)" }}
                       />
                       <div
                         className="absolute inset-0 bg-black transition-opacity duration-500 pointer-events-none opacity-0 group-hover:opacity-75"

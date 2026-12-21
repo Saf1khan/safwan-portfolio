@@ -96,14 +96,7 @@ export default function AboutMarquee() {
               >
                 {/* Block 1 */}
                 <div className="flex items-center gap-8 md:gap-12 shrink-0">
-                  <img
-                    alt="green flower"
-                    loading="lazy"
-                    width={900}
-                    height={900}
-                    className="h-16 w-16 lg:h-[8rem] lg:w-[8rem] shrink-0 object-contain"
-                    src="/green-flower.svg"
-                  />
+                  <span aria-hidden="true" className="h-16 w-16 lg:h-[8rem] lg:w-[8rem] shrink-0 bg-[url('/green-flower.svg')] bg-contain bg-center bg-no-repeat" />
                   <span className="tracking-tight uppercase">
                     FULL-STACK DEVELOPER
                   </span>
@@ -125,14 +118,7 @@ export default function AboutMarquee() {
 
                 {/* Block 2 */}
                 <div className="flex items-center gap-8 md:gap-12 shrink-0">
-                  <img
-                    alt="green flower"
-                    loading="lazy"
-                    width={900}
-                    height={900}
-                    className="h-16 w-16 lg:h-[8rem] lg:w-[8rem] shrink-0 object-contain"
-                    src="/green-flower.svg"
-                  />
+                  <span aria-hidden="true" className="h-16 w-16 lg:h-[8rem] lg:w-[8rem] shrink-0 bg-[url('/green-flower.svg')] bg-contain bg-center bg-no-repeat" />
                   <span className="tracking-tight uppercase">
                     FULL-STACK DEVELOPER
                   </span>
@@ -150,14 +136,7 @@ export default function AboutMarquee() {
                   >
                     <Layer2Starburst className="h-16 w-16 lg:h-20 lg:w-20 text-sec" />
                   </motion.div>
-                  <img
-                    alt="green flower"
-                    loading="lazy"
-                    width={900}
-                    height={900}
-                    className="h-16 w-16 lg:h-[8rem] lg:w-[8rem] shrink-0 object-contain"
-                    src="/green-flower.svg"
-                  />
+                  <span aria-hidden="true" className="h-16 w-16 lg:h-[8rem] lg:w-[8rem] shrink-0 bg-[url('/green-flower.svg')] bg-contain bg-center bg-no-repeat" />
                 </div>
 
                 {/* Block 3 */}
@@ -165,14 +144,7 @@ export default function AboutMarquee() {
                   <span className="tracking-tight uppercase">
                     FULL-STACK DEVELOPER UI &amp; UX DESIGNER.
                   </span>
-                  <img
-                    alt="green flower"
-                    loading="lazy"
-                    width={900}
-                    height={900}
-                    className="h-16 w-16 lg:h-[8rem] lg:w-[8rem] shrink-0 object-contain"
-                    src="/green-flower.svg"
-                  />
+                  <span aria-hidden="true" className="h-16 w-16 lg:h-[8rem] lg:w-[8rem] shrink-0 bg-[url('/green-flower.svg')] bg-contain bg-center bg-no-repeat" />
                 </div>
               </div>
             ))}

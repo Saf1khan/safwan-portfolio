@@ -103,7 +103,7 @@ export const Hero = () => {
       itemType="http://schema.org/Person"
     >
       {/* Hidden background audio element */}
-      <audio ref={audioRef} src="/audio/bg-music.mp3" loop />
+      <audio preload="none" ref={audioRef} src="/audio/bg-music.mp3" loop />
 
       {/* Left Social Links & Vertical Line */}
       <div className="z-50 flex-col flex lg:h-[80vh] lg:max-h-full xl:max-h-[calc(100%-2.5rem)] max-lg:bottom-16 px-4 lg:px-9 lg:-mt-3 xl:mt-10 lg:py-10 items-center left-0 lg:top-0 absolute justify-end lg:justify-between">
@@ -194,10 +194,9 @@ export const Hero = () => {
             ref={videoRef}
             aria-hidden="true"
             loop
-            autoPlay
             playsInline
             poster="/videos/glassy-poster.webp"
-            preload="metadata"
+            preload="none"
             muted
             className="obj3d w-full h-full object-cover"
             style={{

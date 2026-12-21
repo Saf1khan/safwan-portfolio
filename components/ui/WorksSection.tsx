@@ -1,7 +1,8 @@
-"use client";
+import Image from "next/image";
 
 import { WordReveal, Words } from "./WordReveal";
 
+import { projectsData } from "@/lib/projects-data";
 import React from "react";
 import Link from "next/link";
 
@@ -10,49 +11,14 @@ const headlineWords =
     " "
   );
 
-interface Project {
-  id: string;
-  title: string;
-  category: string;
-  image: string;
-  letters: string[];
-  href: string;
-}
-
-const projects: Project[] = [
-  {
-    id: "vexlogic-ai",
-    title: "VexLogic ai",
-    category: "AI Assistant",
-    image: "/projects/vexlogic-ai.jpg",
-    letters: ["V", "e", "x", "L", "o", "g", "i", "c", " ", "a", "i"],
-    href: "/project/vexlogic-ai-assistant",
-  },
-  {
-    id: "vexlogic-business",
-    title: "VexLogic Business",
-    category: "Business",
-    image: "/projects/vexlogic-business.jpg",
-    letters: Array.from("VexLogic Business"),
-    href: "/project/vexlogic-business-expander",
-  },
-  {
-    id: "comra",
-    title: "Comra",
-    category: "3D Visualisation",
-    image: "/projects/comra.jpg",
-    letters: ["C", "o", "m", "r", "a"],
-    href: "/project/comra",
-  },
-  {
-    id: "superhost",
-    title: "Superhost",
-    category: "Property Booking",
-    image: "/projects/superhost.jpg",
-    letters: ["S", "u", "p", "e", "r", "h", "o", "s", "t"],
-    href: "/project/superhost",
-  },
-];
+const projects = projectsData.slice(0, 4).map(({ slug, title, category, image }) => ({
+  id: slug,
+  title,
+  category,
+  image,
+  letters: Array.from(title),
+  href: "/project/" + slug,
+}));
 
 export const WorksSection = () => {
   return (
@@ -71,7 +37,7 @@ export const WorksSection = () => {
         {/* 2-Column Responsive Project Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
           {projects.map((project) => (
-            <Link key={project.id} href={project.href} aria-label={project.title} className="group will-change-transform">
+            <Link key={project.id} href={project.href} className="group will-change-transform">
               {/* Project Header Info */}
               <div className="mb-4">
                 <div className="text-2xl md:text-3xl lg:text-4xl font-medium text-sec mb-1 transition-colors duration-300 group-hover:text-sec/80">
@@ -87,8 +53,10 @@ export const WorksSection = () => {
                 className="block relative overflow-hidden aspect-[4/3] cursor-pointer rounded-2xl bg-black/10 shadow-lg"
               >
                 {/* Showcase Image with scale on hover */}
-                <img
-                  alt={project.title}
+                <Image
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) calc(50vw - 5rem), calc(100vw - 2rem)"
                   loading="lazy"
                   className="object-cover w-full h-full transition-transform duration-700 ease-out group-hover:scale-105"
                   src={project.image}
@@ -98,7 +66,7 @@ export const WorksSection = () => {
                 <div className="absolute inset-0 bg-black/60 transition-opacity duration-500 opacity-0 group-hover:opacity-100 pointer-events-none" />
 
                 {/* Staggered Neon Title Letters Wave on Hover */}
-                <div className="absolute inset-0 flex items-center justify-center px-8 pointer-events-none">
+                <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center px-8 pointer-events-none">
                   <div className="flex flex-wrap justify-center gap-1 font-righteous">
                     {project.letters.map((char, charIdx) => (
                       <span

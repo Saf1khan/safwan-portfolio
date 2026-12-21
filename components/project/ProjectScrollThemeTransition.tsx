@@ -58,7 +58,7 @@ export default function ProjectScrollThemeTransition() {
       // Solid color interpolation (231 -> 17) ensures rich, uniform tone with zero dimness or opacity wash
       const gray = Math.round(231 - progress * (231 - 17));
       overlay.style.backgroundColor = `rgb(${gray}, ${gray}, ${gray})`;
-      const ink = gray < 122 ? "#fff" : "#111";
+      const ink = gray < 117 ? "#fff" : "#000";
       if (overlay.parentElement?.style.getPropertyValue("--project-ink") !== ink) {
         overlay.parentElement?.style.setProperty("--project-ink", ink);
       }
