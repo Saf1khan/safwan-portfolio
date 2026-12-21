@@ -23,9 +23,9 @@ export default function ProjectScrollThemeTransition() {
       // 1. Entry Transition (as laptop image component reaches the top-middle of the screen)
       if (banner) {
         const bannerRect = banner.getBoundingClientRect();
-        // Transition smoothly starts when the banner bottom is at 0.75 * vh and completes at 0.35 * vh
-        const entryStart = 0.75 * vh;
-        const entryEnd = 0.35 * vh;
+        // A short cover can already be above the normal trigger on tall phones.
+        const entryStart = Math.min(0.75 * vh, bannerRect.bottom + window.scrollY);
+        const entryEnd = Math.min(0.35 * vh, entryStart * 0.5);
 
         if (bannerRect.bottom >= entryStart) {
           entryProgress = 0;
@@ -58,6 +58,10 @@ export default function ProjectScrollThemeTransition() {
       // Solid color interpolation (231 -> 17) ensures rich, uniform tone with zero dimness or opacity wash
       const gray = Math.round(231 - progress * (231 - 17));
       overlay.style.backgroundColor = `rgb(${gray}, ${gray}, ${gray})`;
+      const ink = gray < 122 ? "#fff" : "#111";
+      if (overlay.parentElement?.style.getPropertyValue("--project-ink") !== ink) {
+        overlay.parentElement?.style.setProperty("--project-ink", ink);
+      }
     };
 
     const onScroll = () => {

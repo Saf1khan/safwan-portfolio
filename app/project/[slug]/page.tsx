@@ -28,7 +28,7 @@ export async function generateMetadata({
   return pageMetadata(
     "/project/" + project.slug,
     `${project.title} | Safwan Khan`,
-    `${project.title} - ${project.subtitle}. ${project.description}.`,
+    project.overviewText,
     project.image,
   );
 }

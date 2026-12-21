@@ -22,7 +22,7 @@ export default function ProjectBanner({ project }: ProjectBannerProps) {
     <div
       id="project-banner-section"
       ref={containerRef}
-      className="p-3 sm:p-4 md:p-[2rem] relative overflow-hidden w-full min-h-[50vh] sm:min-h-[60vh] md:min-h-[80vh] lg:min-h-screen pb-8 sm:pb-10 md:pb-20 select-none"
+      className="px-3 pt-3 sm:px-4 sm:pt-4 md:px-8 md:pt-8 relative overflow-hidden w-full select-none"
       style={{
         borderRadius: "0rem",
         willChange: "transform, padding",
@@ -30,13 +30,13 @@ export default function ProjectBanner({ project }: ProjectBannerProps) {
     >
       <motion.div
         style={{ scale: containerScale, willChange: "transform, padding" }}
-        className="w-full h-[50vh] sm:h-[60vh] md:h-[80vh] lg:h-[100vh] rounded-none overflow-hidden relative"
+        className="w-full aspect-video min-h-[42svh] max-h-screen overflow-hidden relative bg-[#171717]"
       >
         <motion.img
           style={{ scale: imageScale }}
           alt={project.title}
           src={project.heroImage || project.image}
-          className="object-cover absolute inset-0 w-full h-full"
+          className={`absolute inset-0 w-full h-full ${project.image.endsWith("/cover") ? "object-contain" : "object-cover"}`}
           fetchPriority="high"
           loading="eager"
         />

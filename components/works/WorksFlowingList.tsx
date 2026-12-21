@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { projectsData } from "@/lib/projects-data";
 import Link from "next/link";
 
 interface ProjectItem {
@@ -10,74 +11,9 @@ interface ProjectItem {
   image: string;
 }
 
-const projects: ProjectItem[] = [
-  {
-    id: "vexlogic-ai-assistant",
-    title: "VexLogic AI Assistant",
-    href: "/project/vexlogic-ai-assistant",
-    image: "/projects/vexlogic-ai.jpg",
-  },
-  {
-    id: "vexlogic-business-expander",
-    title: "VexLogic Business Expander",
-    href: "/project/vexlogic-business-expander",
-    image: "/projects/vexlogic-business.jpg",
-  },
-  {
-    id: "techivation",
-    title: "Techivation",
-    href: "/project/techivation",
-    image: "/projects/vexlogic-ai.jpg",
-  },
-  {
-    id: "comra",
-    title: "Comra",
-    href: "/project/comra",
-    image: "/projects/comra.jpg",
-  },
-  {
-    id: "comra-dashboard",
-    title: "Comra Dashboard",
-    href: "/project/comra-dashboard",
-    image: "/projects/comra.jpg",
-  },
-  {
-    id: "siradatia-cv-builder",
-    title: "SiraDatia CV Builder",
-    href: "/project/siradatia-cv-builder",
-    image: "/projects/vexlogic-business.jpg",
-  },
-  {
-    id: "reservado",
-    title: "Reservado – Airbnb Clone",
-    href: "/project/reservado",
-    image: "/projects/superhost.jpg",
-  },
-  {
-    id: "superhost",
-    title: "Superhost",
-    href: "/project/superhost",
-    image: "/projects/superhost.jpg",
-  },
-  {
-    id: "fintechracy",
-    title: "Fintechracy",
-    href: "/project/fintechracy",
-    image: "/projects/vexlogic-ai.jpg",
-  },
-  {
-    id: "ftr-client",
-    title: "FTR-Client",
-    href: "/project/ftr-client",
-    image: "/projects/vexlogic-business.jpg",
-  },
-  {
-    id: "vexlogic-ai-assistant-website",
-    title: "VexLogic AI Assistant Website",
-    href: "/project/vexlogic-ai-assistant-website",
-    image: "/projects/vexlogic-ai.jpg",
-  },
-];
+const projects: ProjectItem[] = projectsData.map(({ slug, title, image }) => ({
+  id: slug, title, image, href: "/project/" + slug,
+}));
 
 function MenuItem({ project }: { project: ProjectItem }) {
   const [isHovered, setIsHovered] = useState(false);

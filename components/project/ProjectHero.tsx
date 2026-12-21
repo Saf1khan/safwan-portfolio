@@ -47,8 +47,8 @@ const wordAnimation: Variants = {
 
 export default function ProjectHero({ project }: ProjectHeroProps) {
   const titleWords = project.title.split(" ");
-  const subtitleWords = (project.subtitle || "Showcasing creativity").split(" ");
-  const descriptionWords = (project.description || "Through outstanding project").split(" ");
+  const subtitleWords = project.subtitle.split(" ");
+  const descriptionWords = project.description.split(" ");
 
   return (
     <div className="pt-8 sm:pt-10 md:pt-20 pb-6 sm:pb-8 text-black select-none">
@@ -56,8 +56,8 @@ export default function ProjectHero({ project }: ProjectHeroProps) {
         {/* Top Header Flex Row */}
         <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 lg:gap-12 items-start justify-between mb-6 sm:mb-8 lg:mb-12">
           {/* Left Column: Project Title */}
-          <div className="w-full lg:w-auto">
-            <h1 aria-label={project.title} className="project-title font-cabinetGrotesk text-[2rem] sm:text-[2.5rem] md:text-[3.5rem] lg:text-[5rem] font-bold leading-[1.1] sm:leading-tight lg:leading-none">
+          <div className="min-w-0 w-full lg:w-auto">
+            <h1 aria-label={project.title} className="project-title font-cabinetGrotesk text-[2rem] sm:text-[2.5rem] md:text-[3.5rem] lg:text-[clamp(3rem,5.4vw,5rem)] font-bold leading-[1.1] sm:leading-tight lg:leading-none">
               <motion.span
                 style={{ perspective: "1000px" }}
                 initial="hidden"
@@ -91,7 +91,7 @@ export default function ProjectHero({ project }: ProjectHeroProps) {
           </div>
 
           {/* Right Column: Subtitle & Italic Description */}
-          <div className="lg:pt-8 lg:space-y-2 space-y-0 text-start lg:text-end w-full lg:w-auto">
+          <div className="lg:shrink-0 lg:pt-8 lg:space-y-2 space-y-0 text-start lg:text-end w-full lg:w-auto">
             <h2 className="project-subtitle font-cabinetGrotesk text-sm sm:text-base md:text-xl lg:text-2xl font-normal">
               <motion.span
                 style={{ perspective: "1000px" }}

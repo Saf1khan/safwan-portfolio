@@ -290,168 +290,56 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
 
   const otherProjects = projectsData.filter((p) => p.slug !== project.slug);
 
-  const overviewText =
-    project.overviewText ||
-    "A powerful SaaS platform for lead generation, AI-powered research, and automated email campaigns. Built as a multi-tenant system, it helps businesses expand their reach by automating the entire process — from discovering leads to launching personalized email workflows, tracking engagement, and managing subscriptions in real time.";
-
-  const clientName = project.client || "VexLogic – Internal SaaS Platform";
-  const skillTags = project.skillTags || ["React 19", "TypeScript", "Vite", "Fastify"];
-  const detailImages = project.detailImages || [
-    project.image,
-    project.heroImage || project.image,
-  ];
-  const techStack = project.techStack || [
-    "React 19",
-    "TypeScript",
-    "Vite",
-    "Fastify",
-    "tRPC",
-    "PostgreSQL",
-    "Drizzle ORM",
-    "Redis",
-    "BullMQ",
-    "Stripe API",
-    "OpenAI API",
-    "Tailwind CSS",
-    "ShadCN UI",
-    "Radix UI",
-    "TanStack Query",
-    "Jotai",
-    "Zod",
-    "PM2",
-    "Nginx",
-    "VPS Deployment",
-  ];
-
-  const roleTitle = project.roleTitle || "Full-Stack Developer (Frontend & Backend)";
-  const responsibilities = project.responsibilities || [
-    "Architected a scalable monorepo setup with Fastify, tRPC, and React.",
-    "Developed type-safe backend APIs using Drizzle ORM with PostgreSQL.",
-    "Implemented AI-powered lead research using OpenAI API and BullMQ queues.",
-    "Built a real-time dashboard using WebSocket subscriptions and TanStack Query.",
-    "Integrated Stripe for subscription and payment automation with secure webhook handling.",
-    "Designed a responsive UI using Tailwind CSS, ShadCN UI, and Radix UI primitives.",
-    "Created modular and reusable frontend components with full TypeScript type safety.",
-    "Implemented JWT authentication, role-based access control, and secure token refresh flow.",
-    "Developed background job queues for automation workflows and email sending.",
-    "Configured Redis caching, session management, and graceful queue shutdown handling.",
-    "Led deployment and server configuration using VPS, PM2 process manager, and Nginx reverse proxy.",
-    "Collaborated with a small team of two developers using Git version control and code reviews.",
-  ];
-
-  const impact = project.impact || [
-    "Reduced manual lead processing time by over 80% through background job automation.",
-    "Improved data consistency and scalability with fully type-safe end-to-end communication (tRPC).",
-    "Enabled real-time updates via WebSockets for live campaign tracking and job progress.",
-    "Delivered a production-ready SaaS infrastructure supporting multi-tenancy and subscriptions.",
-    "Enhanced performance and reliability through optimized server deployment and monitoring.",
-  ];
+  const { overviewText, client, skillTags, techStack, roleTitle, responsibilities, impact } = project;
 
   return (
     <div
-      className="project-overview-section mt-1 sm:mt-8 lg:mt-24 mb-8 sm:mb-12 lg:mb-32 bg-transparent text-[#e7e7e7] font-cabinetGrotesk select-none"
-      style={{
-        color: "rgb(231, 231, 231)",
-        fontFamily: 'var(--font-cabinetGrotesk), "Cabinet Grotesk", sans-serif',
-      }}
+      className="project-overview-section mt-6 md:mt-10 mb-8 sm:mb-12 lg:mb-32 bg-transparent font-cabinetGrotesk select-none"
+      style={{ color: "var(--project-ink, #111)" }}
     >
-      {/* 1. Divider Line */}
-      <div
-        className="project-line w-screen h-[1px] bg-black mt-12 sm:mt-16 md:mt-24 mb-8 sm:mb-10 md:mb-12"
-        style={{ width: "100%", backgroundColor: "rgb(255, 255, 255)" }}
-      />
-
-      {/* 2. Overview Description, Live Button & Client Info */}
-      <div className="max-w-8xl mx-auto px-4 sm:px-[1rem] lg:px-[2rem]">
-        <div className="space-y-6 sm:space-y-8 flex flex-col lg:flex-row justify-between w-full gap-6 sm:gap-8 lg:gap-12">
-          {/* Left Column: Description & Live Website Button */}
-          <div className="space-y-3 sm:space-y-4 w-full lg:w-1/2 flex items-start flex-col gap-3 sm:gap-4">
-            <div className="project-description01 text-sm sm:text-base md:text-lg leading-relaxed font-cabinetGrotesk">
+      <div className="mx-auto w-full max-w-[1440px] px-4 lg:px-8">
+        <div className="project-line mb-6 h-px bg-current opacity-20 md:mb-10" />
+        <div className="grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:gap-[8vw]">
+          <div className="flex min-w-0 flex-col items-start gap-6">
+            <div className="project-description01 text-base md:text-lg leading-relaxed font-cabinetGrotesk">
               <WordReveal text={overviewText} />
             </div>
 
-            {/* Live Website Button */}
             {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              aria-label="Live Website"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative group flex items-center justify-start cursor-pointer select-none no-underline"
-              style={{ willChange: "transform", backfaceVisibility: "hidden" }}
-            >
-              <div className="group relative inline-flex items-center justify-center gap-3 bg-thr text-black font-medium rounded-full transition-all duration-300 hover:gap-4 overflow-hidden text-lg px-8 py-5">
-                <div className="absolute inset-0 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-                <div className="relative z-10 overflow-hidden flex items-center">
-                  <div className="relative overflow-hidden inline-block cursor-pointer select-none">
-                    <div className="block transition-transform duration-300 ease-out group-hover:-translate-y-full">
-                      {"Live Website".split("").map((c, i) => (
-                        <span
-                          key={i}
-                          className="inline-block whitespace-pre transition-transform duration-300 ease-out"
-                          style={{ transitionDelay: `${i * 15}ms` }}
-                        >
-                          {c}
-                        </span>
-                      ))}
-                    </div>
-                    <div className="block absolute top-0 left-0 transition-transform duration-300 ease-out translate-y-full group-hover:translate-y-0">
-                      {"Live Website".split("").map((c, i) => (
-                        <span
-                          key={i}
-                          className="inline-block whitespace-pre transition-transform duration-300 ease-out"
-                          style={{ transitionDelay: `${i * 15}ms` }}
-                        >
-                          {c}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Pill Flying Arrow Icon */}
-              <div className="hidden overflow-hidden md:flex w-14 h-14 bg-thr rounded-full items-center justify-center relative -ml-2">
-                <div className="absolute inset-0 delay-100 bg-white transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
-                <svg
-                  className="w-5 h-5 text-black absolute transition-all duration-300 translate-y-0 translate-x-0 opacity-100 group-hover:-translate-y-full group-hover:translate-x-full group-hover:opacity-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2.5"
-                    d="M7 17L17 7M17 7H7M17 7v10"
-                  />
-                </svg>
-                <svg
-                  className="w-5 h-5 text-black absolute transition-all duration-300 translate-y-full -translate-x-full opacity-0 group-hover:translate-y-0 group-hover:translate-x-0 group-hover:opacity-100"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="2.5"
-                    d="M7 17L17 7M17 7H7M17 7v10"
-                  />
-                </svg>
-              </div>
-            </a>
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Live Website (opens in a new tab)"
+                className="group inline-flex items-center gap-2 rounded-full text-black"
+              >
+                <span className="flex h-12 items-center rounded-full bg-thr px-6 font-medium transition-colors group-hover:bg-white md:h-14 md:px-8 md:text-lg">
+                  <span className="overflow-hidden">
+                    <span className="rolling-label">Live Website</span>
+                  </span>
+                </span>
+                <span aria-hidden="true" className="relative grid size-12 place-items-center overflow-hidden rounded-full bg-thr transition-colors group-hover:bg-white md:size-14">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5}
+                    className="absolute size-5 transition-all duration-300 group-hover:translate-x-full group-hover:-translate-y-full group-hover:opacity-0">
+                    <path d="M7 17L17 7M17 7H7M17 7v10" />
+                  </svg>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5}
+                    className="absolute size-5 -translate-x-full translate-y-full opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100">
+                    <path d="M7 17L17 7M17 7H7M17 7v10" />
+                  </svg>
+                </span>
+              </a>
             )}
           </div>
 
           {/* Right Column: Client & Skills Tags */}
-          <div className="justify-start flex flex-col gap-3 sm:gap-4 w-full lg:w-auto">
+          <div className="flex min-w-0 flex-col gap-5">
             <div className="space-y-2">
               <h3 className="project-client text-sm sm:text-base md:text-lg font-semibold font-cabinetGrotesk">
                 Client
               </h3>
-              <div className="project-client-name text-sm sm:text-base mix-blend-difference md:text-lg">
-                <WordReveal text={clientName} />
+              <div className="project-client-name text-sm sm:text-base md:text-lg">
+                <WordReveal text={client} />
               </div>
             </div>
             <div className="flex flex-wrap gap-2 md:gap-3">
@@ -472,34 +360,10 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
         </div>
       </div>
 
-      {/* 3. Showcase Images (2 Columns Mockups) */}
-      <div className="mt-12 sm:mt-16 md:mt-24 max-w-8xl mx-auto px-4 sm:px-[1rem] lg:px-[2rem]">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 md:gap-8">
-          <div className="overflow-hidden rounded-lg relative h-[200px] sm:h-[300px] md:h-[500px] lg:h-[700px] group">
-            <img
-              alt={`${project.title} detail 1`}
-              loading="lazy"
-              decoding="async"
-              className="object-cover absolute inset-0 w-full h-full transition-transform duration-700 ease-out group-hover:scale-105"
-              src={detailImages[0]}
-            />
-          </div>
-          <div className="overflow-hidden rounded-lg relative h-[200px] sm:h-[300px] md:h-[500px] lg:h-[700px] group">
-            <img
-              alt={`${project.title} detail 2`}
-              loading="lazy"
-              decoding="async"
-              className="object-cover absolute inset-0 w-full h-full transition-transform duration-700 ease-out group-hover:scale-105"
-              src={detailImages[1]}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* 4. Tech Stack Section */}
-      <div className="mt-12 sm:mt-16 md:mt-24 max-w-8xl mx-auto px-4 sm:px-[1rem] lg:px-[2rem]">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-start">
-          <div className="lg:sticky lg:top-32">
+      {/* The panel keeps the technology labels readable during the theme transition. */}
+      <section id="project-video-section" className="mx-auto mt-10 max-w-[1440px] px-4 md:mt-14 lg:px-8">
+        <div className="grid min-h-[45svh] content-center items-start gap-8 rounded-2xl bg-[#1c1c1c] text-main px-6 py-12 md:px-10 lg:grid-cols-[1fr_1.4fr] lg:gap-12 lg:p-14">
+          <div className="min-w-0">
             <h2 className="project-tech-stack font-cabinetGrotesk text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
               <WordReveal text="Tech Stack" />
             </h2>
@@ -520,42 +384,15 @@ export default function ProjectOverview({ project }: ProjectOverviewProps) {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* 5. Video Showcase Section */}
-      <div id="project-video-section" className="mt-12 sm:mt-16 md:mt-24">
-        <div className="grid grid-cols-1 gap-4 md:gap-8">
-          <div
-            className="w-full h-[40vh] sm:h-[50vh] md:h-[70vh] lg:h-[100vh] px-3 sm:px-4 md:px-8 rounded-xl overflow-hidden"
-            style={{
-              borderRadius: "1rem",
-              willChange: "border-radius, padding",
-              paddingRight: "2rem",
-              paddingLeft: "2rem",
-            }}
-          >
-            {project.videoUrl ? (
-              <video
-                className="w-full h-full rounded-2xl object-cover"
-                autoPlay
-                loop
-                muted
-                playsInline
-                controls
-                poster={detailImages[0]}
-                src={project.videoUrl}
-              />
-            ) : (
-              <img
-                className="w-full h-full rounded-2xl object-cover"
-                alt={project.title}
-                loading="lazy"
-                src={detailImages[0]}
-              />
-            )}
-          </div>
-        </div>
-      </div>
+        {project.videoUrl && (
+          <video
+            className="mt-8 aspect-video w-full rounded-2xl object-cover"
+            autoPlay loop muted playsInline controls
+            poster={project.image}
+            src={project.videoUrl}
+          />
+        )}
+      </section>
 
       {/* 6. My Role Section (Light Mode with black text matching Screenshot 2) */}
       <div className="my-role-section mt-12 sm:mt-16 md:mt-24 max-w-8xl mx-auto px-4 sm:px-[1rem] lg:px-[2rem] text-black">

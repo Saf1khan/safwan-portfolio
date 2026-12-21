@@ -6,19 +6,18 @@ export interface ProjectData {
   category: string;
   image: string;
   heroImage?: string;
-  year?: string;
+  year: string;
   role?: string;
-  client?: string;
+  client: string;
   liveUrl?: string;
   githubUrl?: string;
-  overviewText?: string;
-  skillTags?: string[];
-  detailImages?: [string, string];
-  techStack?: string[];
+  overviewText: string;
+  skillTags: string[];
+  techStack: string[];
   videoUrl?: string;
-  roleTitle?: string;
-  responsibilities?: string[];
-  impact?: string[];
+  roleTitle: string;
+  responsibilities: string[];
+  impact: string[];
 }
 
 export const defaultTechStack: string[] = [
@@ -71,8 +70,8 @@ export const projectsData: ProjectData[] = [
   {
     slug: "vexlogic-ai-assistant",
     title: "VexLogic AI Assistant",
-    subtitle: "Showcasing creativity",
-    description: "Through outstanding project",
+    subtitle: "AI for enterprise workflows",
+    description: "From raw data to answers",
     category: "AI Assistant",
     image: "/projects/vexlogic-ai.jpg",
     year: "2024",
@@ -80,9 +79,8 @@ export const projectsData: ProjectData[] = [
     client: "VexLogic – Internal SaaS Platform",
     liveUrl: "https://vexlogic.com",
     overviewText:
-      "An intelligent AI assistant platform designed to automate complex corporate workflows, synthesize unstructured data, and provide predictive conversational support across enterprise touchpoints.",
+      "The assistant turns unstructured company data into conversational answers. It also automates routine tasks across enterprise workflows.",
     skillTags: ["React 19", "TypeScript", "Fastify", "OpenAI API"],
-    detailImages: ["/projects/vexlogic-ai.jpg", "/projects/vexlogic-business.jpg"],
     techStack: [
       "React 19",
       "TypeScript",
@@ -115,8 +113,8 @@ export const projectsData: ProjectData[] = [
   {
     slug: "vexlogic-business-expander",
     title: "VexLogic Business Expander",
-    subtitle: "Showcasing creativity",
-    description: "Through outstanding project",
+    subtitle: "Lead generation",
+    description: "From research to outreach",
     category: "Business",
     image: "/projects/vexlogic-business.jpg",
     year: "2024",
@@ -124,9 +122,8 @@ export const projectsData: ProjectData[] = [
     client: "VexLogic – Internal SaaS Platform",
     liveUrl: "https://vexlogic.com",
     overviewText:
-      "A powerful SaaS platform for lead generation, AI-powered research, and automated email campaigns. Built as a multi-tenant system, it helps businesses expand their reach by automating the entire process — from discovering leads to launching personalized email workflows, tracking engagement, and managing subscriptions in real time.",
+      "Teams can find leads, research prospects with AI, and run email campaigns in one place. Each workspace manages its own contacts, subscriptions, and payments.",
     skillTags: ["React 19", "TypeScript", "Vite", "Fastify"],
-    detailImages: ["/projects/vexlogic-business.jpg", "/projects/vexlogic-ai.jpg"],
     techStack: defaultTechStack,
     roleTitle: "Full-Stack Developer (Frontend & Backend)",
     responsibilities: defaultResponsibilities,
@@ -135,18 +132,17 @@ export const projectsData: ProjectData[] = [
   {
     slug: "techivation",
     title: "Techivation",
-    subtitle: "Showcasing creativity",
-    description: "Through outstanding project",
+    subtitle: "Interactive audio plugins",
+    description: "Studio controls in 3D",
     category: "3D Visualisation",
-    image: "/projects/vexlogic-ai.jpg",
+    image: "/project/techivation/cover",
     year: "2024",
     role: "3D Visualisation, Frontend",
     client: "Techivation Audio Studio",
     liveUrl: "https://techivation.com",
     overviewText:
-      "An immersive interactive 3D digital experience built for audio engineering plugins, featuring hardware-fidelity visualizers, real-time spatial physics, and low-latency audio canvas rendering.",
+      "An interactive 3D experience lets visitors explore audio plugins in the browser. The controls mirror studio hardware and respond to changes in real time.",
     skillTags: ["Three.js", "WebGL", "React", "TypeScript"],
-    detailImages: ["/projects/vexlogic-ai.jpg", "/projects/comra.jpg"],
     techStack: [
       "Three.js",
       "React Three Fiber",
@@ -173,8 +169,8 @@ export const projectsData: ProjectData[] = [
   {
     slug: "comra",
     title: "Comra",
-    subtitle: "Showcasing creativity",
-    description: "Through outstanding project",
+    subtitle: "Interactive 3D design",
+    description: "Lighting, motion, and detail",
     category: "3D Visualisation",
     image: "/projects/comra.jpg",
     year: "2024",
@@ -182,9 +178,8 @@ export const projectsData: ProjectData[] = [
     client: "Comra Studios",
     liveUrl: "https://comra.com",
     overviewText:
-      "A flagship creative showcase highlighting high-fidelity 3D modeling, interactive lighting design, and cinematic transitions tailored for digital fashion and contemporary architecture.",
+      "A collection of 3D scenes for fashion and architecture. Visitors can explore the models through changes in lighting and cinematic transitions.",
     skillTags: ["Three.js", "R3F", "TypeScript", "Tailwind CSS"],
-    detailImages: ["/projects/comra.jpg", "/projects/vexlogic-business.jpg"],
     techStack: [
       "React",
       "TypeScript",
@@ -210,18 +205,17 @@ export const projectsData: ProjectData[] = [
   {
     slug: "comra-dashboard",
     title: "Comra Dashboard",
-    subtitle: "Showcasing creativity",
-    description: "Through outstanding project",
+    subtitle: "Design asset analytics",
+    description: "Live reports in 3D",
     category: "3D Visualisation",
-    image: "/projects/comra.jpg",
+    image: "/project/comra-dashboard/cover",
     year: "2024",
     role: "Dashboard Architecture, UI/UX",
     client: "Comra Enterprise",
     liveUrl: "https://comra.com/dashboard",
     overviewText:
-      "An executive analytics hub merging real-time data streaming with interactive 3D spatial reporting for design asset management and team collaboration.",
+      "A shared dashboard helps design teams track their assets, collaborate, and explore live data through interactive 3D reports.",
     skillTags: ["React 19", "TypeScript", "tRPC", "TanStack Query"],
-    detailImages: ["/projects/comra.jpg", "/projects/superhost.jpg"],
     techStack: [
       "React 19",
       "TypeScript",
@@ -249,18 +243,17 @@ export const projectsData: ProjectData[] = [
   {
     slug: "siradatia-cv-builder",
     title: "SiraDatia CV Builder",
-    subtitle: "Showcasing creativity",
-    description: "Through outstanding project",
+    subtitle: "Resume builder",
+    description: "From draft to PDF",
     category: "CV Builder",
-    image: "/projects/vexlogic-business.jpg",
+    image: "/project/siradatia-cv-builder/cover",
     year: "2024",
     role: "Full-Stack Web Application",
     client: "SiraDatia Talent Network",
     liveUrl: "https://siradatia.com",
     overviewText:
-      "An automated ATS-friendly resume builder and career management suite featuring live typographical previews, multi-format PDF compilation, and AI-assisted content optimization.",
+      "Applicants can refine a resume with AI, preview the typography as they type, and export a PDF formatted for applicant tracking systems.",
     skillTags: ["Next.js", "TypeScript", "Tailwind CSS", "PDFKit"],
-    detailImages: ["/projects/vexlogic-business.jpg", "/projects/vexlogic-ai.jpg"],
     techStack: [
       "Next.js",
       "React",
@@ -287,18 +280,17 @@ export const projectsData: ProjectData[] = [
   {
     slug: "reservado",
     title: "Reservado – Airbnb Clone",
-    subtitle: "Showcasing creativity",
-    description: "Through outstanding project",
+    subtitle: "Property booking",
+    description: "From map to reservation",
     category: "Property Booking",
-    image: "/projects/superhost.jpg",
+    image: "/project/reservado/cover",
     year: "2023",
     role: "Full-Stack Development",
     client: "Reservado Hospitality",
     liveUrl: "https://reservado.app",
     overviewText:
-      "A full-featured peer-to-peer property booking and travel marketplace with real-time reservation scheduling, interactive map geospatial searching, and guest-host messaging.",
+      "Guests can search for stays on a map, check availability, and message hosts before booking. The reservation calendar updates in real time.",
     skillTags: ["React", "TypeScript", "Next.js", "PostgreSQL"],
-    detailImages: ["/projects/superhost.jpg", "/projects/comra.jpg"],
     techStack: [
       "Next.js",
       "React",
@@ -325,8 +317,8 @@ export const projectsData: ProjectData[] = [
   {
     slug: "superhost",
     title: "Superhost",
-    subtitle: "Showcasing creativity",
-    description: "Through outstanding project",
+    subtitle: "Rental management",
+    description: "One calendar across channels",
     category: "Property Booking",
     image: "/projects/superhost.jpg",
     year: "2024",
@@ -334,9 +326,8 @@ export const projectsData: ProjectData[] = [
     client: "Superhost Vacation Rentals",
     liveUrl: "https://superhost.io",
     overviewText:
-      "A luxury short-term rental management platform empowering property managers with unified multi-channel calendar sync, automated guest messaging, and dynamic pricing algorithms.",
+      "Property managers can sync bookings across channels, schedule guest messages, and adjust nightly rates with dynamic pricing.",
     skillTags: ["React 19", "Fastify", "Redis", "BullMQ"],
-    detailImages: ["/projects/superhost.jpg", "/projects/vexlogic-business.jpg"],
     techStack: [
       "React 19",
       "TypeScript",
@@ -363,18 +354,17 @@ export const projectsData: ProjectData[] = [
   {
     slug: "fintechracy",
     title: "Fintechracy",
-    subtitle: "Showcasing creativity",
-    description: "Through outstanding project",
+    subtitle: "Personal finance",
+    description: "Saving and investing",
     category: "Fintech",
-    image: "/projects/vexlogic-ai.jpg",
+    image: "/project/fintechracy/cover",
     year: "2024",
     role: "Fintech Application",
     client: "Fintechracy Capital",
     liveUrl: "https://fintechracy.com",
     overviewText:
-      "A personal finance and micro-investing mobile web app delivering intelligent portfolio rebalancing, banking API account aggregation, and gamified financial literacy modules.",
+      "A mobile web app brings bank accounts and investments into one view. It helps users rebalance portfolios and practice financial skills through interactive lessons.",
     skillTags: ["Next.js", "TypeScript", "Plaid API", "Chart.js"],
-    detailImages: ["/projects/vexlogic-ai.jpg", "/projects/comra.jpg"],
     techStack: [
       "Next.js",
       "TypeScript",
@@ -400,18 +390,17 @@ export const projectsData: ProjectData[] = [
   {
     slug: "ftr-client",
     title: "FTR-Client",
-    subtitle: "Showcasing creativity",
-    description: "Through outstanding project",
+    subtitle: "Client portal",
+    description: "Approvals and payments",
     category: "Web Development",
-    image: "/projects/vexlogic-business.jpg",
+    image: "/project/ftr-client/cover",
     year: "2024",
     role: "Client Portal, Frontend",
     client: "FTR Global Solutions",
     liveUrl: "https://ftr-client.com",
     overviewText:
-      "A B2B enterprise client portal providing secure document exchange, invoice settlement, project milestone approvals, and direct communication with project leads.",
+      "Clients can exchange documents securely, approve project milestones, pay invoices, and message project leads from one portal.",
     skillTags: ["React", "TypeScript", "Tailwind CSS", "Fastify"],
-    detailImages: ["/projects/vexlogic-business.jpg", "/projects/superhost.jpg"],
     techStack: [
       "React",
       "TypeScript",
@@ -436,18 +425,17 @@ export const projectsData: ProjectData[] = [
   {
     slug: "vexlogic-ai-assistant-website",
     title: "VexLogic AI Assistant Website",
-    subtitle: "Showcasing creativity",
-    description: "Through outstanding project",
+    subtitle: "Product website",
+    description: "An interactive introduction",
     category: "AI Assistant",
-    image: "/projects/vexlogic-ai.jpg",
+    image: "/project/vexlogic-ai-assistant-website/cover",
     year: "2024",
     role: "Landing Page, Interactive 3D",
     client: "VexLogic Media",
     liveUrl: "https://vexlogic.com",
     overviewText:
-      "High-converting brand showcase and marketing landing page with interactive 3D robot hero animations, smooth page transitions, and interactive feature breakdowns.",
+      "A 3D robot introduces the VexLogic AI Assistant. Visitors can explore individual features through interactive demonstrations and animated transitions.",
     skillTags: ["React 19", "Three.js", "Tailwind CSS", "Framer Motion"],
-    detailImages: ["/projects/vexlogic-ai.jpg", "/projects/vexlogic-business.jpg"],
     techStack: [
       "React 19",
       "TypeScript",
